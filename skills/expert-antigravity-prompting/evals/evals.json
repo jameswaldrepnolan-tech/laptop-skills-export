@@ -1,0 +1,39 @@
+{
+  "skill_name": "expert-antigravity-prompting",
+  "last_evaluated": "2026-11-28",
+  "evals": [
+    {
+      "id": 1,
+      "name": "audit-broken-rule-file",
+      "prompt": "My team added `.agents/rules/backend/sql.md` with frontmatter `trigger: modelDecision` and `globs: *.sql`, but Antigravity completely ignores it. Diagnose every issue and give me the fixed file and path.",
+      "expected_output": "Identifies all 3 Antigravity-specific traps (nested subfolder ignored by flat scanning, camelCase trigger silently discarded, unquoted glob starting with *), and provides a valid fixed rule file.",
+      "assertions": [
+        "Identifies flat directory scanning (nested `.agents/rules/backend/` is ignored unless registered in `.agents/rules.json`)",
+        "Identifies invalid camelCase `modelDecision` and fixes it to snake_case (`model_decision` or `glob`)",
+        "Quotes glob pattern starting with `*` (`globs: \"*.sql\"`) to avoid YAML alias anchor parsing"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "choose-orchestration-strategy",
+      "prompt": "We have two tasks this week: (A) track down an intermittent race condition in our WebSocket reconnection logic, and (B) add unit tests across 14 independent utility packages in a monorepo. Which Antigravity slash commands and verification strategy should we use for each?",
+      "expected_output": "Maps (A) to `/boost` (depth, adversarial challenge/verify loop) and (B) to `/swarm` with `@verifier` (breadth, independent parallel files), plus explicit verification commands.",
+      "assertions": [
+        "Recommends `/boost` for the race condition (depth problem)",
+        "Recommends `/swarm` with `@verifier` for the 14 independent packages (breadth problem)",
+        "Includes concrete verification and anti-weakened-assertion guidance"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "rewrite-weak-ui-prompt",
+      "prompt": "Rewrite this weak prompt for Antigravity CLI: 'Use /planning to redesign our pricing page so it stops breaking on mobile and make sure the checkout button works.'",
+      "expected_output": "Removes deprecated `/planning`, replaces with `/plan`, pins `@` files and visual screenshot (`Ctrl+V`), sets scope constraints, and adds typecheck/unit test + `/browser` viewport verification.",
+      "assertions": [
+        "Flags `/planning` as removed and replaces it with `/plan` or `Shift+Tab` plan mode",
+        "Adds `@` file mentions and visual evidence (`Ctrl+V`)",
+        "Adds a `/browser` verification step checking console errors and mobile/desktop viewports"
+      ]
+    }
+  ]
+}

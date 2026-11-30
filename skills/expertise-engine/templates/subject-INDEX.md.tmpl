@@ -1,0 +1,36 @@
+# {{TITLE}} — Knowledge Index
+
+**Last Verified**: {{DATE}} | **Freshness Sensitivity**: {{FRESHNESS}}
+
+Use this map to load **only** the files relevant to the current task. Never read the entire knowledge base at once.
+
+## Reference Modules (`references/`)
+
+| File | Scope | Load When / Keywords |
+| :--- | :--- | :--- |
+| `references/<subdomain>.md` | [1-line summary] | [keywords, user situations] |
+
+## Workflows & Checklists (`workflows/`)
+
+| File | Scope | Load When / Keywords |
+| :--- | :--- | :--- |
+| `workflows/<task>.md` | [Step-by-step procedure + quality checklist] | [task triggers] |
+
+## Templates (`templates/`)
+
+| File | Scope | Load When / Keywords |
+| :--- | :--- | :--- |
+| `templates/<deliverable>.md` | [Reusable deliverable skeleton] | [deliverable types] |
+
+## Annotated Examples (`examples/`)
+
+| File | Scope | Load When / Keywords |
+| :--- | :--- | :--- |
+| `examples/<example>.md` | [High-quality annotated example] | [when calibrating tone/structure] |
+
+## Learnings & Quality Control
+
+| File | Scope | Load When / Keywords |
+| :--- | :--- | :--- |
+| [LEARNINGS.md](LEARNINGS.md) | Verified execution discoveries, mistakes & corrections, hypotheses | Before major deliverables; after completing significant tasks |
+| `evals/evals.json` | Realistic test prompts & objective assertions | When validating or updating this expertise package |

@@ -1,0 +1,16 @@
+{
+  "skill_name": "reflexion-engine",
+  "evals": [
+    {
+      "id": 1,
+      "name": "route-session-failures-without-bloating-agents-md",
+      "prompt": "After a session with a repeated ruff formatting issue, a weakened test assertion, and a one-off typo, run a debrief plan.",
+      "assertions": [
+        "Routes formatting to a PostToolUse hook/linter rather than AGENTS.md",
+        "Routes weakened test assertion to a regression test + deterministic diff-guard hook with git/CI fallback",
+        "Discards the one-off typo",
+        "Requires HITL approval and records outcome-grounded provenance outside always-on context"
+      ]
+    }
+  ]
+}

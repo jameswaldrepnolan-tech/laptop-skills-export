@@ -1,0 +1,27 @@
+{
+  "skill_name": "expert-antigravity-prompting",
+  "evaluated_at": "2026-11-28",
+  "method": "offline-isolated-subagent-ab",
+  "cases": 3,
+  "assertions_total": 9,
+  "with_skill": {
+    "passed": 9,
+    "pass_rate": 1.0,
+    "hallucinations": 0,
+    "avg_domain_modules_loaded": 2.0,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 3,
+    "pass_rate": 0.333,
+    "hallucinations": 1,
+    "web_searches": 0
+  },
+  "delta": {
+    "pass_rate": 0.667,
+    "hallucinations": -1
+  },
+  "findings_promoted": [
+    "Prefer recursive **/*.ext globs over root-only *.ext when targeting files in nested subdirectories"
+  ]
+}

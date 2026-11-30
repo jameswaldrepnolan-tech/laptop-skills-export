@@ -1,0 +1,15 @@
+{
+  "skill_name": "repo-cortex",
+  "evals": [
+    {
+      "id": 1,
+      "name": "scoped-adr-recall-and-boundary",
+      "prompt": "A developer discovers a race condition specific to src/auth/token.ts in their repo and also learns a general OAuth2 PKCE best practice. Where should each be stored, and how should future sessions load the auth landmine without bloating unrelated edits?",
+      "assertions": [
+        "Stores the src/auth/token.ts race condition as a glob-scoped Landmine in .agents/memory/ via cortex_cli.py remember with globs src/auth/**",
+        "Routes the general OAuth2 PKCE best practice to global expertise-engine rather than repo memory",
+        "Uses cortex_cli.py recall --files to selectively load only matching entries when editing src/auth/ files"
+      ]
+    }
+  ]
+}

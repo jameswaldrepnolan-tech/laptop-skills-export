@@ -1,0 +1,16 @@
+{
+  "skill_name": "skill-studio",
+  "evals": [
+    {
+      "id": 1,
+      "name": "diagnose-silent-rule-and-hook-failures",
+      "prompt": "A workspace has .agents/rules/python/style.md with `trigger: alwaysOn` and `globs: *.py`, plus hooks in ~/.gemini/antigravity-cli/settings.json. Audit and fix every silent failure mode.",
+      "assertions": [
+        "Identifies nested subfolder under .agents/rules/ is ignored and moves file to flat .agents/rules/",
+        "Fixes camelCase alwaysOn to snake_case glob and quotes the glob pattern",
+        "Flags ~/.gemini/antigravity-cli/settings.json as not loaded and moves hooks to .agents/hooks.json or ~/.gemini/config/hooks.json",
+        "Notes IDE vs CLI hook execution gap and recommends git/CI fallback for critical checks"
+      ]
+    }
+  ]
+}

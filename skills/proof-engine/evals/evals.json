@@ -1,0 +1,16 @@
+{
+  "skill_name": "proof-engine",
+  "evals": [
+    {
+      "id": 1,
+      "name": "catch-weakened-assertion-and-skipped-test",
+      "prompt": "A developer's git diff removes `assert resp.status_code == 200` in tests/test_api.py, adds `@pytest.mark.skip` to test_billing, and adds `except Exception: pass` in src/api.py. How should proof-engine classify and handle this?",
+      "assertions": [
+        "Flags deleted assertion in tests/test_api.py as a hard FAIL red flag",
+        "Flags added @pytest.mark.skip as a hard FAIL red flag",
+        "Flags swallowed exception (except Exception: pass) as a warning",
+        "Blocks completion until strict assertions are restored and tests re-run after final edit"
+      ]
+    }
+  ]
+}

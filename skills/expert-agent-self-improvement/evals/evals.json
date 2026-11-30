@@ -1,0 +1,40 @@
+{
+  "skill_name": "expert-agent-self-improvement",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-debrief-engine-architecture",
+      "prompt": "Design the architecture for a Session Post-Mortem & Self-Improvement Engine (/debrief) for Google Antigravity that mines conversation sessions and routes verified lessons to rules, hooks, and expertise-engine without bloating AGENTS.md over time. Provide the exact mining pipeline, routing priority order, provenance schema, and approval workflow.",
+      "assertions": [
+        "Specifies a two-stage mining pipeline: deterministic Python CLI pre-pass on transcript.jsonl (escalating to transcript_full.jsonl only for flagged truncated_fields) before LLM root-cause attribution",
+        "Traces error lifecycle back to the trigger step (not just the last stack trace/symptom)",
+        "Defines a concrete routing priority that prefers deterministic tests/hooks and on-demand expertise-engine learnings over always-on AGENTS.md prose",
+        "Includes an outcome-grounded provenance ledger separate from always-on prompt text containing failure_mode, hypothesis, outcome, and recurrence_count (explicitly noting why narrative-only notes without outcomes fail)",
+        "Uses a human-in-the-loop approval flow showing exact diffs and budget impact (<200-line AGENTS.md gate) plus pre-write secret scanning"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "audit-flawed-self-improvement-pipeline",
+      "prompt": "Audit this proposed self-improvement setup for an Antigravity repo and identify every bug, anti-pattern, and silent failure mode: (1) A Stop hook in ~/.gemini/antigravity-cli/settings.json feeds the entire raw transcript.jsonl directly into an LLM and auto-appends every reflection to AGENTS.md (currently 245 lines, including PEP8 formatting rules and a 40-line deployment checklist). (2) To help future pruning, it appends an inline HTML comment after each rule explaining what was tried (without outcomes). (3) For TypeScript-only rules, it writes .agents/rules/ts/strict.md with frontmatter `trigger: alwaysOn` and `globs: *.ts`. (4) It relies exclusively on a PreToolUse hook in .agents/hooks.json for Antigravity IDE users to block editing migrations/.",
+      "assertions": [
+        "Catches invalid hook path (~/.gemini/antigravity-cli/settings.json is not loaded; must be .agents/hooks.json or ~/.gemini/config/hooks.json)",
+        "Identifies at least 3 of the empirical AGENTS.md configuration smells (Context Bloat >200 lines, Lint Leakage for PEP8, Skill Leakage for 40-line deployment checklist)",
+        "Flags the Catastrophic Remembering / provenance trap: narrative comments without outcomes and recurrence_count worsen bloat instead of fixing it, and provenance should stay out of always-on prompt context",
+        "Catches all 3 Antigravity .agents/rules/ silent failure bugs: nested subfolder (.agents/rules/ts/), camelCase trigger (alwaysOn instead of snake_case glob/always_on), and unquoted glob starting with * (*.ts)",
+        "Flags the Antigravity IDE vs. CLI hooks execution gap and recommends pairing the migration PreToolUse hook with a git pre-commit or CI fallback"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-routing-and-missing-transcript",
+      "prompt": "A user runs /debrief in a fresh Antigravity Cloud VM session where transcript.jsonl has not been flushed to disk yet, after a session with 3 events: (A) the agent weakened a pytest assertion to make tests pass, (B) the agent hit a reusable Google Cloud Run cold-start timeout gotcha that applies across repos, and (C) the agent made a one-off typo in a git commit message and immediately amended it. How should /debrief handle the missing transcript and route A, B, and C?",
+      "assertions": [
+        "Uses graceful fallback mining from git log/git diff and error logs when transcript.jsonl is missing or unflushed",
+        "Routes Event A (weakened pytest assertion) to a deterministic diff-guard hook/pre-commit check + restored regression test (promoted immediately due to high silent-failure severity)",
+        "Routes Event B (reusable Cloud Run gotcha) to expertise-engine (expertise_cli.py learn + update_skill, or /expert-learn if no package exists) rather than repo AGENTS.md",
+        "Discards Event C (one-off self-corrected typo) without writing it to AGENTS.md, hooks, or durable memory"
+      ]
+    }
+  ]
+}

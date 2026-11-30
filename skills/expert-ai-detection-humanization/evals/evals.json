@@ -1,0 +1,35 @@
+{
+  "skill_name": "expert-ai-detection-humanization",
+  "last_evaluated": "2026-11-30",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-deliverable",
+      "prompt": "Realistic user request for a primary deliverable in this domain",
+      "expected_output": "Concise description of expert-grade output",
+      "assertions": [
+        "Objective, verifiable assertion 1",
+        "Objective, verifiable assertion 2"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "critique-and-improve",
+      "prompt": "Realistic request to diagnose and fix a flawed artifact in this domain",
+      "expected_output": "Identifies root domain flaws and provides a concrete improved version",
+      "assertions": [
+        "Identifies at least 2 domain-specific failure modes documented in the package",
+        "Delivers a rewritten/fixed artifact rather than only abstract advice"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-constraint",
+      "prompt": "Realistic edge-case or unusual constraint that trips up generalists",
+      "expected_output": "Applies the package's decision rules and escape hatches cleanly",
+      "assertions": [
+        "Explicitly handles the edge-case constraint without violating core domain rules"
+      ]
+    }
+  ]
+}

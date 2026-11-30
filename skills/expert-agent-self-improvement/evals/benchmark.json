@@ -1,0 +1,27 @@
+{
+  "skill_name": "expert-agent-self-improvement",
+  "evaluated_at": "2026-11-28",
+  "method": "offline-isolated-subagent-ab",
+  "cases": 3,
+  "assertions_total": 14,
+  "with_skill": {
+    "passed": 14,
+    "pass_rate": 1.0,
+    "hallucinations": 0,
+    "avg_domain_modules_loaded": 3.0,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 6,
+    "pass_rate": 0.429,
+    "hallucinations": 1,
+    "web_searches": 0
+  },
+  "delta": {
+    "pass_rate": 0.571,
+    "hallucinations": -1
+  },
+  "findings_promoted": [
+    "Guard Stop hooks against recursive re-entrancy (e.g. env flag) and pair file-edit PreToolUse hooks with git/CI checks against shell-command bypasses (sed -i, mv, python -c)"
+  ]
+}
