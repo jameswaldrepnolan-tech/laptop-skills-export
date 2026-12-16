@@ -95,6 +95,23 @@ FACT_TOKEN_RE = re.compile(
     r"(?:\$\d[\d,]*(?:\.\d+)?%?|\b\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b\d[\d,]*(?:\.\d+)?\b)"
 )
 
+IB_CASUAL_PATTERNS = [
+    (r"\bweird\b", "too_casual:weird", 8),
+    (r"\bgear\b", "too_casual:gear", 8),
+    (r"\bstuff\b", "too_casual:stuff", 8),
+    (r"\bpretty well\b", "too_casual:pretty_well", 7),
+    (r"\ba lot of\b", "too_casual:a_lot_of", 6),
+    (r"\bkind of\b", "too_casual:kind_of", 7),
+    (r"\bsort of\b", "too_casual:sort_of", 7),
+    (r"\bhuge\b", "too_casual:huge", 6),
+    (r"\bkinda\b", "too_casual:kinda", 10),
+    (r"\bgonna\b", "too_casual:gonna", 12),
+    (r"\bpeople cared\b", "too_casual:people_cared", 8),
+    (r"\bguys\b", "too_casual:guys", 10),
+    (r"\btons of\b", "too_casual:tons_of", 8),
+    (r"\b(?:don't|can't|won't|didn't|isn't|aren't|wasn't|weren't|it's|that's)\b", "too_casual:contraction", 6),
+]
+
 
 def scrub_unicode(text: str) -> str:
     for ch in INVISIBLE_CHARS:
@@ -119,7 +136,7 @@ def extract_body(text: str) -> str:
     return "\n".join(lines[start:]).strip()
 
 
-def score_text(text: str, source_text: str | None = None) -> dict:
+def score_text(text: str, source_text: str | None = None, mode: str = "default") -> dict:
     body = extract_body(text)
     words = re.findall(r"\b[\w'-]+\b", body)
     word_count = len(words)
@@ -216,7 +233,15 @@ def score_text(text: str, source_text: str | None = None) -> dict:
                 score += 10
                 flags.append(f"symmetric_paragraphs:cv={para_cv}")
 
-    # 10. Optional fact-preservation diff
+    # 10. Optional IB formal-register check
+    if mode == "ib":
+        for pat, label, pts in IB_CASUAL_PATTERNS:
+            hits = len(re.findall(pat, body, flags=re.IGNORECASE))
+            if hits:
+                score += pts * hits
+                flags.append(f"{label}x{hits}" if hits > 1 else label)
+
+    # 11. Optional fact-preservation diff
     dropped_facts: list[str] = []
     if source_text:
         src_facts = sorted(set(FACT_TOKEN_RE.findall(source_text)))
@@ -249,6 +274,7 @@ def main() -> int:
     parser.add_argument("--file", help="Path to text file to score (defaults to stdin).")
     parser.add_argument("--source", help="Optional source text file to check for dropped numbers/dates/amounts.")
     parser.add_argument("--clean-unicode", action="store_true", help="Print Unicode-scrubbed text instead of JSON.")
+    parser.add_argument("--mode", choices=["default", "ib"], default="default", help="Use 'ib' to enforce formal-plain IB academic register.")
     args = parser.parse_args()
 
     text = Path(args.file).read_text(encoding="utf-8") if args.file else sys.stdin.read()
@@ -257,7 +283,7 @@ def main() -> int:
         return 0
 
     source_text = Path(args.source).read_text(encoding="utf-8") if args.source else None
-    result = score_text(text, source_text)
+    result = score_text(text, source_text, mode=args.mode)
     print(json.dumps(result, indent=2))
     return 0
 

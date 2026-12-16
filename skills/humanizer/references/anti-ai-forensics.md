@@ -29,3 +29,14 @@ AI detectors and teachers do not just look for buzzwords like `delve` or `tapest
 5. **Kill Formulaic Signposting & Template Repetition**
    - Never open paragraphs with `However,`, `Therefore,`, `Moreover,`, `Furthermore,`, `Ultimately,`, `Overall,`, or `At the same time,`.
    - Vary sentence openers and break repeated verb stems (`shows` / `forces` / `exploring`) across adjacent paragraphs.
+
+## Formal-Plain IB Register (Gear 3 / IB Essays)
+
+Never cheat AI detection by dumbing prose down into casual slang (`weird`, `gear`, `stuff`, `pretty well`, `people cared`, contractions). Use `--mode ib` on `score_human.py` to enforce the **Formal-Plain IB Sweet Spot**:
+
+| Too AI-Inflated (Ban) | Too Casual for IB (Ban in Gear 3/IB) | Formal-Plain IB Sweet Spot (Target) |
+| :--- | :--- | :--- |
+| `addressed this anomaly` | `weird result` | `unexpected result` |
+| `bypassing normal checks` | `better gear` | `better instruments` |
+| `carries a real trade-off` | `people cared` | `drew wide attention` |
+| `exposes a major limit` | `pretty well` / `a lot of` / `small fixes` | `skipped peer review` / `gradual adjustments` |

@@ -96,3 +96,9 @@
 - **Pattern:** Swapping big words for plain words is necessary, but NOT enough on its own. AI still leaks through: (1) participial tails (`, showing how...`, `, forcing scientists to...`, `, arguing that...`), (2) symmetric paragraph lengths + "wrap-up bot" summary sentences at the end of every paragraph, (3) uniform medium sentence lengths (`stdev < 6.0`) with too few short 4–9 word punch sentences, and (4) formulaic paragraph openers (`However,`, `At the same time,`, `Ultimately,`).
 - **Rule:** Every Gear 2/3 draft must pass the **5-Move Deep Human Rewrite Protocol** (`humanizer/references/anti-ai-forensics.md`) and score `verdict == "PASS"` (`score <= 10`, `burstiness_stdev >= 6.0`) on `humanizer/scripts/score_human.py`.
 - **Evidence:** `[PROVEN]` Calibrated directly against James's `TOK_Essay_Rougher_Version.txt` vs `TOK_Essay_Final_James_Voice.txt`.
+
+### [2026-12-16] Addendum: Formal-Plain IB Sweet Spot (`--mode ib`)
+- **Provenance:** Direct user check (`"is this fornal acceptable IB writing tho? im nto sure but i want you to add that so its human and academic enough"`).
+- **Pattern:** Dropping AI vocabulary into casual slang (`weird result`, `better gear`, `people cared`) passes AI checks for the wrong reason and hurts IB markbands.
+- **Rule:** For all IB/Gear 3 essays, run `score_human.py --mode ib` to enforce **Formal-Plain IB** register (`unexpected result`, `better instruments`, `drew wide attention`, zero contractions, zero slang) alongside `score <= 10` and `burstiness_stdev >= 6.0`.
+- **Evidence:** `[PROVEN]` Explicit user requirement.
