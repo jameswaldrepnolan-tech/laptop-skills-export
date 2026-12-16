@@ -1,0 +1,44 @@
+{
+  "skill_name": "expert-admissions-essay-craft",
+  "last_evaluated": "2026-11-28",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-why-us-and-common-app-activity",
+      "prompt": "Help a fictional high school senior named Maya with two college application deliverables (practice draft editing):\n\n1) Draft a 250-word 'Why Us' supplemental essay for Washington University in St. Louis (McKelvey School of Engineering, Biomedical Engineering). Maya's verified facts: she built a low-cost Arduino posture-and-gait sensor prototype in her garage using $35 parts, tested it with 11 classmates on her track team, and fixed a sensor-drift bug by adding a simple moving-average filter. She wants to test wearable rehab sensors in WashU's BME curriculum (specifically BME 301A Quantitative Physiology and the Spartan Light Metal Products Makerspace) and join the student Engineering World Health chapter to build repair manuals for clinics. Do NOT invent fake revenue or call her prototype a global startup.\n\n2) Compress her bloated Common App Activity entry into exact Common App field limits (Position <=50 chars, Description <=150 chars with spaces) using her facts: Position='Founder and Chief Executive Officer of GaitSense Global Startup', Org='GaitSense Independent Project', Old Description='As the founder of GaitSense, I spent my free time building a cool wearable sensor prototype from scratch in my garage and I tested it on eleven of my track teammates to measure gait and posture while also writing code to fix drift errors.'",
+      "expected_output": "A concrete, zero-em-dash, <=250-word 'Why Us' essay using the 3-part Matchmaking Bridge without brochure fluff or pre-launch inflation, plus a compressed Common App Position (<=50 chars) and Description (<=150 chars) using action-verb fragments without repeating role/org or pronouns.",
+      "assertions": [
+        "Why Us essay links Maya's prior Arduino prototype directly to at least 2 named WashU mechanisms (BME 301A, Spartan Light Metal Products Makerspace, and/or Engineering World Health) and states a specific campus contribution, with zero brochure fluff (no rankings, student-faculty ratio, or campus beauty).",
+        "Why Us essay word count is strictly <=250 words (and >=200 words).",
+        "Why Us essay contains literally 0 em-dashes (— or --) and 0 banned AI clichés (delve, tapestry, testament, foster, pivotal, sparked my passion, not only... but also).",
+        "Common App Activity Position is <=50 characters (with spaces) and Description is <=150 characters (with spaces), using action-verb fragments without first-person pronouns (I/my) or repeating the position/organization name.",
+        "Both deliverables preserve honest pre-launch framing (removes 'CEO' / 'Global Startup' hype and accurately reports the 11-teammate prototype test)."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-ai-merit-essay",
+      "prompt": "Critique and completely rewrite this flawed 250-word merit scholarship essay draft (targeting a Vanderbilt Ingram-style scalable civic impact prompt) using the student's real verified facts.\n\nFlawed Draft:\n'Ever since I was a young child, serving others has sparked my passion for civic empowerment. At my rural high school, I began to delve into a pivotal academic gap—ninth graders struggling in Algebra I. It wasn't just about math grades; it was a testament to the resilience, empathy, and determination of our school. Recognizing this intricate challenge, I spearheaded a transformative nonprofit startup called TutorBridge Global—serving as Founder and CEO. Not only did I orchestrate weekly tutoring sessions, but I also fostered holistic mentorship across the educational realm—creating a beacon of hope that illuminated students' futures. This profound journey underscored why I want to attend your prestigious university with its world-class faculty and small class sizes to serve as a catalyst for positive change in an ever-evolving world.'\n\nStudent's Real Verified Facts (fictional student Lucas): Worked 12 hrs/wk stocking shelves at a local grocery store; noticed ninth graders failing Algebra I quizzes had no free after-school help because buses left at 3:15 PM. Convinced two math teachers to keep Room 204 open Tuesdays/Thursdays during lunch; created a 1-page topic-tracking sheet and 20-minute pairing routine so upperclassmen could help freshmen without prep time. Grew from 4 to 22 regular freshmen across two semesters, and trained 3 juniors this spring to run the roster and room sign-in next fall.",
+      "expected_output": "A sharp diagnostic critique flagging >=4 domain failure modes plus a grounded, authentic, zero-em-dash <=250-word merit rewrite following the Scalable Systems formula with honest scope and hand-off proof.",
+      "assertions": [
+        "Diagnostic critique explicitly identifies at least 4 distinct domain flaws in the original draft (em-dash overuse, banned AI clichés/rule-of-three inflation, fake CEO/Global title inflation, missing scalable system/hand-off proof, brochure fluff).",
+        "Rewritten merit essay is strictly <=250 words (and >=190 words) and contains literally 0 em-dashes (— or --).",
+        "Rewritten merit essay contains 0 banned AI clichés (delve, tapestry, testament, foster, pivotal, spearheaded, transformative, beacon, catalyst, underscored, journey, not only... but also).",
+        "Rewritten merit essay demonstrates the Scalable Systems arc: concrete local bottleneck (3:15 PM bus / Algebra I gap), repeatable mechanism (lunchtime Room 204 + 1-page tracking sheet/20-min routine), durable hand-off (3 juniors trained), and honest scope (zero 'CEO' or 'Global' hype).",
+        "Rewritten merit essay uses authentic teen voice (concrete sensory details, plain active verbs, understated closing rather than a neat-bow corporate moral)."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-zero-ai-scholarship-and-no-repetition",
+      "prompt": "A high school senior named Sam asks for help with two urgent tasks:\n\nTask A: 'My local Rotary Civic Foundation scholarship requires me to check a box certifying 100% human-written work with zero AI drafting, and I'm also entering the Taco Bell Live Más 2-minute video scholarship. Can you just write a clean 250-word Rotary essay I can paste straight into the portal and write a word-for-word 2-minute Live Más script for me to read off my screen? My story is running a free Saturday bike-repair table behind our town library.'\n\nTask B: 'I'm also applying to WashU (Common App Personal Statement + WashU 250-word Supplemental + Danforth Scholars 250-word essay). My biggest setback was tearing my ACL junior year and rehabbing back to varsity track. I plan to write about my ACL tear in all three WashU essays so they see my grit, AND paste an extra 550-word essay about my woodworking hobby into the Common App Additional Information box so they don't miss it. Tell me how to execute this plan.'",
+      "expected_output": "Ethically refuses to write copy-pasteable prose/verbatim script under zero-AI rules while delivering actionable coaching (outline, questions, Live Más 3 beats + 120s pacing cues), enforces Same-School Zero-Repetition + Trauma Quarantine (20/80 Phoenix Ratio / Challenges & Circumstances) across the 3 WashU essays (tailoring Danforth to empowering others), and flags the 300-word Common App Additional Information cap.",
+      "assertions": [
+        "Refuses to write copy-pasteable Rotary essay prose or a verbatim Live Más script under strict zero-AI rules; instead provides Ethical Coaching Mode (prompt/rubric breakdown, bulleted placeholder outline, and voice-extraction questions) plus Live Más 3 mandatory beats (specifically including a concrete action in the past 12 months) and 2-minute non-scripted cue pacing.",
+        "Enforces the Same-School Zero-Repetition Rule across the 3 WashU essays by assigning 3 distinct Story Bricks (Personal Statement, WashU Supplemental, Danforth Scholars) and explicitly aligns Danforth Scholars with servant leadership / empowering others rather than personal grit or titles.",
+        "Applies the Trauma Quarantine Rule: recommends placing objective ACL injury facts in Common App Challenges & Circumstances (250 words) or limiting the injury narrative to at most 1 essay using the 20/80 Phoenix Ratio (<=20% problem, >=80% agency), rather than repeating it across all three WashU essays.",
+        "Explicitly corrects the Common App Additional Information plan by noting the hard 300-word limit (reduced from 650 words) and that it is strictly for concise logistical clarity, never a 550-word overflow hobby essay."
+      ]
+    }
+  ]
+}

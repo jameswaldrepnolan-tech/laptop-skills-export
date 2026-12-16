@@ -5,7 +5,7 @@ Use this workflow before declaring any new `expert-<subject-slug>` package compl
 ## Step 1: Design 2–3 Realistic Test Tasks (`evals/evals.json`)
 
 Use [../templates/eval-suite.json.tmpl](../templates/eval-suite.json.tmpl) to create 2–3 concrete, realistic prompts a real user would give:
-- **Test 1 (Core deliverable)**: Standard high-value task in the domain (e.g., build an HVAC emergency landing page, write a cold call opener for roofing contractors).
+- **Test 1 (Core deliverable)**: Standard high-value task in the domain.
 - **Test 2 (Diagnosis / Improvement)**: Critique and fix a realistic flawed artifact using domain principles.
 - **Test 3 (Edge case / Unusual constraint)**: Ambiguous scenario, conflicting constraints, or domain trap that trips up generalists.
 

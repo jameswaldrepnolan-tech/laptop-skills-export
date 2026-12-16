@@ -28,10 +28,20 @@ Use this file to locate the exact module or installed subject package you need w
 
 ## 3. Installed Subject Expertise Packages
 
-> Keep this table updated whenever a new `expert-<subject-slug>` package is created or updated. You can also run `python3 scripts/expertise_cli.py list` for a live filesystem view. Paths below use `~/.gemini/skills/` (Antigravity Cloud/VM) — on local IDE/CLI installs, substitute `~/.gemini/config/skills/`.
+> Keep this table updated whenever a new `expert-<subject-slug>` package is created or updated. You can also run `python scripts/expertise_cli.py list` for a live filesystem view.
 
 | Subject Slug | Title | Core Subdomains | Last Verified | Path |
 | :--- | :--- | :--- | :--- | :--- |
-| `antigravity-prompting` | Antigravity Prompting | Prompt patterns & verification, Rules/Skills/Hooks & context, Multi-agent & CLI modes | 2026-11-28 | `~/.gemini/skills/expert-antigravity-prompting` |
-| `agent-self-improvement` | Agent Session Post-Mortem & Self-Improvement Systems | Trajectory mining & failure taxonomy, Primitive routing & Antigravity hooks/rules, Anti-bloat & provenance memory, CLI & HITL eval loop | 2026-11-28 | `~/.gemini/skills/expert-agent-self-improvement` |
-| `ai-detection-humanization` | AI Detection & Humanization Science | Automated detectors (Pangram, Turnitin, GPTZero), Human/editorial & admissions detection, Voice matching & computational stylometry | 2026-11-30 | `~/.gemini/skills/expert-ai-detection-humanization` |
+| `cold-calling-local` | Local Business Website Cold Calling | Gatekeeper/Opener, Discovery/Revenue Leak, Pre-Built Sample Close, Objection Detours | 2026-11-28 | `~/.gemini/config/skills/expert-cold-calling-local` |
+| `merit-aid-and-scholarships` | Merit Aid, Net-Price Stacking & Scholarship Strategy ($0 FAFSA) | Stacking/Displacement, Full-Ride & CSS Traps, External Scholarship ROI, Award Comparison & Appeals | 2026-11-28 | `~/.gemini/config/skills/expert-merit-aid-and-scholarships` |
+| `ncaa-distance-recruiting` | NCAA & NAIA Distance Running Recruiting Playbook | Post-House Roster Rules, TFRRS Benchmarking & Spring PRs, Coach Outreach Cadence, Calls/Visits & Aid Leverage | 2026-11-28 | `~/.gemini/config/skills/expert-ncaa-distance-recruiting` |
+| `admissions-essay-craft` | Selective Admissions & Full-Ride Scholarship Essay Craft | Narrative Architecture, Merit & External Essays, Authentic Voice & Zero-AI Integrity, Modular Story Bank & Limits | 2026-11-28 | `~/.gemini/config/skills/expert-admissions-essay-craft` |
+| `local-first-personal-crm` | Local-First Personal CRM & Zero-Drift Dashboard Architecture | SSOT Data & Atomic Writes, Deterministic Validators & Alerts, Non-Coder Dashboard UX, Git & PII Hygiene | 2026-11-28 | `~/.gemini/config/skills/expert-local-first-personal-crm` |
+| `antigravity-prompting` | Antigravity Prompting | Prompt patterns & verification, Rules/Skills/Hooks & context, Multi-agent & CLI modes | 2026-11-28 | `~/.gemini/config/skills/expert-antigravity-prompting` |
+| `agent-ops-reliability` | Antigravity Agent Ops & Reliability Engineering | Config Doctor & Skill Evals, Proof-Carrying Hooks, Anti-Bloat Reflexion, Per-Repo Cortex | 2026-11-28 | `~/.gemini/config/skills/expert-agent-ops-reliability` |
+| `agent-self-improvement` | Agent Session Post-Mortem & Self-Improvement Systems | Transcript Mining, Failure Taxonomy, Rule/Hook/Skill Promotion, Provenance Ledgers | 2026-11-28 | `~/.gemini/config/skills/expert-agent-self-improvement` |
+| `james-voice` | James Nolan Personal Voice & Smart Writing Pipeline | 3-Gear Tone Router (Casual/Social, Polite/Emails, Polished/Essays), Verified Human Samples, Smart Auto-Pipeline, Auto-Learn | 2026-12-03 | `~/.gemini/config/skills/expert-james-voice` |
+| `ib-spanish-b` | IB Spanish B SL (Sra. Villamil — Nivel 5) | 7.5-Min Oral #2 Rubric, 13 Subthemes (Planeta + Org. Social), IB 7 Grammar Matrix, 4-Step Escritura & Handwriting Notes | 2026-12-03 | `~/.gemini/config/skills/expert-ib-spanish-b` |
+| `short-form-reels` | Short-Form Reels Growth & Retention | Dramatized Rejection Hooks, Timed Rehooks (4s/9s), Native Creator Production, Zero-Pitch Caption/Pinned-Comment Funnel | 2026-12-07 | `~/.gemini/config/skills/expert-short-form-reels` |
+| `ib-psych-hl-culture-attachment` | IB Psychology HL Extension: Culture & Attachment | Culture Attachment Notes | 2026-12-02 | `~/.gemini/config/skills/expert-ib-psych-hl-culture-attachment` |
+| `ib-psych-hl-motivation` | IB Psychology HL Extension: Motivation — Three Needs Theory | Motivation Notes | 2026-12-06 | `~/.gemini/config/skills/expert-ib-psych-hl-motivation` |

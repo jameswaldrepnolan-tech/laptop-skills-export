@@ -29,4 +29,4 @@ Global skills persist across workspaces and may be shared or committed. Before w
 
 If a workflow references a credential, record **only** where to obtain it (e.g., environment variable name or secret manager path), never the secret value itself.
 
-Run `python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py validate <skill-dir>` after edits — it includes an automated secret-pattern scanner as a second line of defense.
+Run `python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py validate <skill-dir>` after edits — it includes an automated secret-pattern scanner as a second line of defense.

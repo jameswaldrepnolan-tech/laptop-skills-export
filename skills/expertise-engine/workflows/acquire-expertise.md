@@ -25,7 +25,7 @@ Before searching anything, define:
 
 ## Step 2: Check Existing Assets First
 
-1. Run `python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py list` to verify no overlapping package already exists. If one exists, switch to [update-and-learn.md](update-and-learn.md) instead of duplicating.
+1. Run `python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py list` to verify no overlapping package already exists. If one exists, switch to [update-and-learn.md](update-and-learn.md) instead of duplicating.
 2. Search GitHub/web briefly for existing open-source Agent Skills or authoritative practitioner guides on this subject.
 3. **Security Gate**: Before reusing anything from an external repo or skill, follow [../references/security-and-trust.md](../references/security-and-trust.md) — inspect all files, never blindly run scripts, and adapt only verified high-signal patterns.
 
@@ -45,12 +45,12 @@ Load [../references/research-strategy.md](../references/research-strategy.md) if
 
 Run:
 ```bash
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py scaffold <subject-slug> \
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py scaffold <subject-slug> \
   --title "<Human Title>" \
   --description "<Trigger-rich description: what it does + when to use it>"
 ```
 
-This creates `~/.gemini/skills/expert-<subject-slug>/` with the full modular structure.
+This creates `~/.gemini/config/skills/expert-<subject-slug>/` with the full modular structure.
 
 ## Step 5: Synthesize Actionable Knowledge
 
@@ -69,8 +69,8 @@ Follow [../references/knowledge-architecture.md](../references/knowledge-archite
 
 Run:
 ```bash
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py validate \
-  ~/.gemini/skills/expert-<subject-slug>
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py validate \
+  ~/.gemini/config/skills/expert-<subject-slug>
 ```
 Fix any frontmatter errors, broken relative links, line-budget violations, or secret-scan warnings before proceeding.
 
@@ -78,12 +78,12 @@ Fix any frontmatter errors, broken relative links, line-budget violations, or se
 
 Never claim expertise just from reading. Run [evaluate-expertise.md](evaluate-expertise.md):
 1. Create 2–3 realistic test tasks (including at least 1 edge case) in `evals/evals.json`.
-2. Execute them using only the new package's selective retrieval flow.
+2. Execute them using isolated offline A/B subagents (with-skill vs. baseline).
 3. Grade outputs against objective assertions and the domain checklist.
-4. Fix any gaps, missing decision rules, or bloated/unclear sections discovered during testing.
+4. Fix any gaps, missing decision rules, or bloated/unclear sections discovered during testing, and save `evals/benchmark.json`.
 
 ## Step 8: Register & Index
 
-1. Register the new skill with Antigravity's `save_skill(skill_dir="~/.gemini/skills/expert-<subject-slug>", overwrite=True)` tool (if available) and confirm it appears in `list_skills`.
-2. Add a 1-row entry to `~/.gemini/skills/expertise-engine/INDEX.md` under **Installed Subject Expertise Packages**.
+1. Register the new skill with Antigravity's `save_skill(skill_dir="~/.gemini/config/skills/expert-<subject-slug>", overwrite=True)` tool (if available) and confirm it appears in `list_skills`.
+2. Add a 1-row entry to `~/.gemini/config/skills/expertise-engine/INDEX.md` under **Installed Subject Expertise Packages**.
 3. Report concisely to the user: package path, subdomains covered, key decision rules learned, and eval pass results.

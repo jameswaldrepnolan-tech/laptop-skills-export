@@ -1,0 +1,33 @@
+{
+  "skill_name": "expert-ib-spanish-b",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "oral-2-structure-planeta",
+      "prompt": "Prep a 5-minute Sra. Villamil Oral #2 outline for El medio ambiente and 1 Part 2 thematic Q&A.",
+      "assertions": [
+        "Includes all 5 required parts in order: Descripción, Conexión global, Conexión hispana, Conexión personal, Mensaje",
+        "Names 1 specific global country and 1 specific Hispanic country with concrete facts",
+        "Uses 4+ distinct advanced grammar structures including subjunctive or si-clause",
+        "Part 2 thematic question is about the theme rather than describing the photo"
+      ]
+    },
+    {
+      "id": "escritura-4-steps-org-social",
+      "prompt": "Plan a formal IB Spanish 5 writing piece on Ley y orden using Sra. Villamil's exact escritura steps.",
+      "assertions": [
+        "Follows Sra. Villamil's exact 4-step order with text type chosen LAST",
+        "Locks in 4+ distinct grammatical structures up front",
+        "Matches formal register (usted) consistently with appropriate IB text type conventions"
+      ]
+    },
+    {
+      "id": "mini-investigacion-handwriting-notes",
+      "prompt": "Create a handwriting-ready Mini-investigación brief for Educación.",
+      "assertions": [
+        "Covers all 5 required Mini-investigación sections (global pros/cons, Hispanic pros/cons, focus, 5-10 vocab w/ Spanish definitions, comparison/conclusion)",
+        "Formatted concisely for fast handwriting"
+      ]
+    }
+  ]
+}

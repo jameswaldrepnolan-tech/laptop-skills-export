@@ -15,7 +15,7 @@ Every expertise package follows the open Agent Skills specification (`agentskill
 ## 2. Standard Subject Package Layout
 
 ```text
-~/.gemini/skills/expert-<subject-slug>/
+~/.gemini/config/skills/expert-<subject-slug>/
 ├── SKILL.md                 # Frontmatter, core principles, critical decision rules, gotchas, router
 ├── INDEX.md                 # Searchable keyword/situation map to every file
 ├── LEARNINGS.md             # Verified post-execution discoveries, corrections, hypotheses
@@ -28,7 +28,8 @@ Every expertise package follows the open Agent Skills specification (`agentskill
 ├── examples/                # High-quality annotated examples (showing WHY choices work)
 │   └── <example>.md
 └── evals/
-    └── evals.json           # Realistic test prompts + objective assertions
+    ├── evals.json           # Realistic test prompts + objective assertions
+    └── benchmark.json       # Verified A/B pass-rate summary
 ```
 
 ## 3. Content Placement Rules

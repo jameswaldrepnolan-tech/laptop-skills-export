@@ -20,9 +20,14 @@ Capture durable, verified discoveries from real Antigravity usage.
 - **Evidence**: Official Google Antigravity Rules documentation (`antigravity.google/docs/rules/`).
 
 ### 2026-11-28 — `[VERIFIED]` Prefer Recursive **/*.ext Globs Over Root-Only *.ext
-- **Pattern / Failure Mode**: Using globs: "*.sql" only matches files in the repo root and misses nested subdirectories like backend/ or migrations/.
-- **Rule / Correction**: Default to recursive globs (e.g., "**/*.sql" or "backend/**/*.sql") in .agents/rules/*.md frontmatter.
+- **Pattern / Failure Mode**: Using `globs: "*.sql"` only matches files in the repo root and misses nested subdirectories like `backend/` or `migrations/`.
+- **Rule / Correction**: Default to recursive globs (e.g., `"**/*.sql"` or `"backend/**/*.sql"`) in `.agents/rules/*.md` frontmatter.
 - **Evidence**: Surfaced during offline A/B Eval 1 comparison (2026-11-28).
+
+### 2026-12-14 — `[VERIFIED]` Trace Full End-to-End Delivery & Run Wildcard/Adversarial UX Pass Before Pitching
+- **Pattern / Failure Mode**: In early product planning, asking the non-coder founder to pick between an obvious winner and a weak option, missing hands-free 10x UX flows, and hand-waving the final platform integration ("export/copy-paste" instead of verified 1-tap API delivery) destroys trust immediately.
+- **Rule / Correction**: Enforced permanently in `~/.gemini/config/GEMINI.md` ("Zero-Oversight Product & Architecture Standard"): own obvious how-decisions, trace the full physical-to-finished loop, verify external API limits before promising, and run a Wildcard + Adversarial pass before presenting any plan.
+- **Evidence**: User correction during Big Rich's Collectables eBay automation session (2026-12-14).
 
 ## Active Hypotheses
 

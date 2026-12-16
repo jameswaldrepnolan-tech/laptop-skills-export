@@ -60,7 +60,3 @@ python3 ~/.gemini/skills/repo-cortex/scripts/cortex_cli.py handoff --repo . \
 - **Memory & Handoff Workflow**: [workflows/memory-and-handoff.md](workflows/memory-and-handoff.md)
 - **Boundary Guide (Repo Cortex vs. Expertise Engine vs. AGENTS.md)**: [references/memory-vs-expertise.md](references/memory-vs-expertise.md)
 - **Learnings Log**: [LEARNINGS.md](LEARNINGS.md)
-
-## When NOT to Use
-
-Do NOT use for trivial one-line edits in already-familiar files or to duplicate rules that belong in `AGENTS.md` or linters.

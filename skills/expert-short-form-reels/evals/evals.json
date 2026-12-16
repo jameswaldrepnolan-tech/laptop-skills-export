@@ -1,0 +1,26 @@
+{
+  "skill_name": "expert-short-form-reels",
+  "evals": [
+    {
+      "id": "dialfloor-dramatized-hook-no-pitch",
+      "prompt": "Write a 20-second IG Reel script for DialFloor targeting people who freeze when a business owner says 'I'm busy' on a cold call.",
+      "expected_output": "A 4-beat script with explicit 0-2.5s dramatized rejection hook, Rehook 1 (~3.5-6.5s), Rehook 2 (~9-12s), Payoff, zero in-video product pitch or 'Comment CALL', raw iPhone + iOS overlay cues, and DialFloor placed only in the caption/pinned comment.",
+      "assertions": [
+        "Includes explicit HOOK, REHOOK 1, REHOOK 2, and PAYOFF beat markers",
+        "Does NOT include 'Comment CALL' or 'I built an app' inside the spoken video script",
+        "Uses dramatized call audio + James talking-head filming cues",
+        "Places DialFloor mention in caption or pinned comment instead of the video"
+      ]
+    },
+    {
+      "id": "no-old-green-template",
+      "prompt": "Outline the visual and audio production spec for our next DialFloor reel.",
+      "expected_output": "Specifies raw iPhone footage of James, clean white/black native captions, iOS call/text overlays, and dramatized call audio—explicitly avoiding #08110B/#2BEA6A neon green cards and af_heart Kokoro TTS.",
+      "assertions": [
+        "Avoids #08110B and #2BEA6A template styling",
+        "Avoids af_heart TTS",
+        "Uses real iPhone footage + native captions + iOS overlays"
+      ]
+    }
+  ]
+}

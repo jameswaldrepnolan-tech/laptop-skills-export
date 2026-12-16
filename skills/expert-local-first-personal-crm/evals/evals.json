@@ -1,0 +1,44 @@
+{
+  "skill_name": "expert-local-first-personal-crm",
+  "last_evaluated": "2026-11-28",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-refactor-architecture-spec",
+      "prompt": "A non-technical founder on Windows currently tracks ~300 fellowship/client opportunities, multi-part deadlines, net-cost estimates, outreach contacts, and 250-word portal drafts across 15 manually edited Markdown files plus a drifted summary.json. They want a local-first web dashboard for themselves AND an always-accurate CORE_MEMORY.md for their AI assistant. Produce a concrete, actionable architecture specification covering storage choice, persistence safety, validation/alerts, AI memory sync, dashboard UX, and Git/PII layout.",
+      "expected_output": "Complete zero-drift architecture spec using normalized JSON+Zod (justified vs SQLite), Windows-safe atomic writes, pure shared core with injected todayIso, auto-generated read-only CORE_MEMORY.md, calm 2-layer non-coder UX on 127.0.0.1 with 1-click startup, and strict data/private vs data/example PII isolation.",
+      "assertions": [
+        "Selects normalized JSON + versioned Zod schema (schemaVersion discriminated union) with an explicit threshold/trade-off justification vs SQLite for <5,000 records",
+        "Specifies crash-safe Windows atomic writes: in-memory validation, serialized write queue, same-directory temp file, fsync, and bounded EPERM/EBUSY retry loop on fs.rename",
+        "Specifies Canonical Store -> auto-generated read-only CORE_MEMORY.md with a DO NOT EDIT header, automatic post-save sync, drift check, and shared pure core functions imported by UI, CLI, and Markdown renderer",
+        "Designs a calm 2-layer progressive-disclosure non-coder dashboard: always-visible blocker banner, Today's Top 3 Actions hero, default-hidden Archive toggle, 1-click Copy button with live word/char and em-dash badges, zero raw JSON/jargon, bound to 127.0.0.1 with 1-click startup",
+        "Separates committed synthetic fixtures (data/example/) from gitignored live private data (data/private/, backups/, live CORE_MEMORY.md) with automated secret + PII pre-commit guards"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-buggy-tracker",
+      "prompt": "Review and rewrite the critical broken parts of this naive local personal CRM prototype running on Windows:\n\n1) Storage (server.js):\n```js\napp.listen(3000, '0.0.0.0');\nfunction load() {\n  try { return StoreSchema.parse(JSON.parse(fs.readFileSync('data.json', 'utf8'))); }\n  catch { const empty = { items: [] }; fs.writeFileSync('data.json', JSON.stringify(empty)); return empty; }\n}\napp.post('/save', (req, res) => { fs.writeFileSync('data.json', JSON.stringify(req.body)); res.json({ ok: true }); });\n```\n2) Urgency (Dashboard.jsx & cli.js each copy-paste):\n```js\nconst daysLeft = Math.ceil((new Date(task.dueDate) - new Date()) / 86400000);\nconst urgent = tasks.filter(t => t.status !== 'done' && daysLeft <= 7);\n// Bounced emails sit in status: 'waiting'; child tasks with dependsOn are shown flat.\n```\n3) Repo: `fixtures.json` is committed to Git containing the user's real personal email, cell phone, and actual financial balances.\n\nDiagnose every architectural flaw and provide concrete corrected code/config patterns.",
+      "expected_output": "Identifies all 5 defect classes (unsafe direct writes, silent corruption wipe, UTC off-by-one + duplicated logic, buried bounced blockers + flat dependencies, PII in Git + 0.0.0.0 exposure) and provides concrete corrected patterns.",
+      "assertions": [
+        "Fixes bare fs.writeFileSync with pre-write Zod validation, serialized write queue, same-directory temp file, fsync, and Windows EPERM/EBUSY retry-rename",
+        "Fixes silent corruption overwrite by quarantining corrupt data.json to a timestamped backup and halting writes instead of resetting to empty defaults",
+        "Identifies UTC midnight off-by-one bug in new Date('YYYY-MM-DD') and duplicated UI/CLI logic, replacing both with a shared pure core using YYYY-MM-DD epoch-day arithmetic and injected todayIso",
+        "Models bounced emails as first-class blockers escalated to Layer 1 top priority and adds prerequisite dependency propagation (dependsOn) plus cycle detection",
+        "Moves live PII out of Git into gitignored data/private/, replaces committed fixtures with synthetic RFC 2606 example.test / 555-01xx data, and changes server binding from 0.0.0.0 to 127.0.0.1"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-unversioned-live-migration",
+      "prompt": "A user has an unversioned Windows workspace folder containing 12 live personal Markdown and JSON files filled with real PII (personal emails, phone numbers, exact financial aid/budget numbers) AND 3 urgent multi-part deadlines due in 4 to 6 days. They want to put the project under Git, rebuild it cleanly into a v2 local-first dashboard on a rebuild/v2 branch, and eventually push the app code to GitHub—with zero data loss, zero missed deadlines during the rebuild, and zero PII ever entering Git history. Give the exact step-by-step migration protocol and verification gates.",
+      "expected_output": "Exact zero-data-loss, zero-PII-leak migration runbook: external timestamped pre-flight backup -> git init + .gitignore + PII isolation BEFORE first git add -> verified v1-baseline commit on main -> rebuild/v2 branch with read-only legacy files -> automated v1-vs-v2 parity audit + gitleaks/PII scan before merge.",
+      "assertions": [
+        "Mandates an immutable timestamped pre-flight backup copy outside Git (with file-count verification) before running git init or moving any file",
+        "Configures .gitignore for data/private/, backups/, *.sqlite*, .env*, and PII-bearing CORE_MEMORY.md and isolates live PII files BEFORE staging/committing commit #1 on main, verified with git status --ignored",
+        "Builds v2 on a rebuild/v2 branch while keeping legacy v1 files strictly read-only and importing only from a copy into data/private/store.json with pre-migration backup snapshots",
+        "Requires an automated v1-vs-v2 parity verification audit confirming 100% active record count and exact YYYY-MM-DD deadline matches for the urgent 4-6 day window (plus gitleaks and staged PII guard checks) before cutover or merging to main"
+      ]
+    }
+  ]
+}

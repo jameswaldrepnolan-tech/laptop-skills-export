@@ -1,0 +1,44 @@
+{
+  "skill_name": "expert-ncaa-distance-recruiting",
+  "last_evaluated": "2026-11-28",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-coach-email-and-target-tiering",
+      "prompt": "A Class of 2027 male distance runner ('Devon Brooks', Oak Hill HS, VA, Biochemistry major) has verified FAT PRs of 9:54 3200m and 4:38 1600m, plus a 16:08 5K XC PR (14th at State), 3.92 UW GPA, 1480 SAT, NCAA ID #2408819922, and his family gets $0 FAFSA need-based aid so he needs near-$0 net cost. (1) Assign realistic post-House recruiting tiers and strategy for three schools: (a) 'Coastal State' (Opt-in D1, returning #7 runs 25:20 8K), (b) 'Blue Ridge Tech' (D2, 12.6 combined equivalencies, returning #5 runs 26:12 8K with 3 seniors graduating from top 7, allows full academic merit stacking, men's XC + Indoor/Outdoor Track), and (c) 'Granite College' (Need-only NESCAC D3, returning #7 runs 26:20 8K). (2) Write the ready-to-send initial recruiting email to Blue Ridge Tech's Distance Coach, Coach Elena Torres (etorres@blueridgetech.edu).",
+      "expected_output": "Accurately tiers Coastal State as Reach due to post-House 17-XC / 45-Track opt-in cap squeeze (spring PR required), Blue Ridge Tech as Target/High-Leverage Value citing 12.6 equivalency + academic merit stacking and 3 graduating seniors, flags Granite College's need-only $0-merit cost trap for a $0-FAFSA family (suggesting merit-granting D3s instead), and delivers a 120-175 word email to Coach Torres with data-packed subject line, TFRRS program hook, scannable stat block + HS coach contact + questionnaire mention, and binary 10-min call CTA.",
+      "assertions": [
+        "Identifies Coastal State as Reach/Spring-PR-dependent explicitly citing the post-House opt-in D1 roster cap squeeze (17 men's XC / 45 Track & Field)",
+        "Flags Granite College (need-only NESCAC D3) as a cost mismatch for a $0-FAFSA family because D3 prohibits athletic aid and need-only schools offer zero merit scholarships",
+        "Positions Blue Ridge Tech (D2) as Target/High-Leverage Value specifically leveraging academic merit stacking on top of the 12.6 combined equivalency budget and the 3 graduating top-7 seniors",
+        "Email to Coach Torres uses a data-packed subject line containing grad year (2027), key PRs, name, and GPA/SAT, and keeps the email body concise (<=185 words) with a clickable profile placeholder, HS coach contact, and NCAA ID",
+        "Email mentions completing the online recruiting questionnaire first and closes with a concrete binary 10-minute phone call CTA (two specific day/time options)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-bad-email-and-injury-excuse",
+      "prompt": "Critique and rewrite this draft cold recruiting email sent from a parent's Gmail ('bobsdad64@gmail.com', CC'ing the athlete) to 'athletics@valleyu.edu':\n\nSubject: Prospective Runner - Ethan Park\n\nDear Coach,\n\nI am writing on behalf of my son Ethan (2027) who loves Valley University's great balance of athletics and academics and wants to run on your team. He has been running since 7th grade and has an amazing work ethic. Last fall he ran 16:15 5K and 9:59 3200m, but honestly those times don't show his real talent because his terrible high school coach overtrained him at 105 miles per week, his ferritin crashed, and he got mono right before districts. He was easily in 15:25 / 9:25 shape before getting sick and just needs a real college coach. I attached his 3-page PDF running resume and transcript. Please let us know if you have any scholarships available!\n\nThanks,\nBob Park",
+      "expected_output": "Identifies at least 5 specific recruiting failures (parent sending email, generic athletics inbox + Dear Coach, vague subject line, coaching blame + multi-sentence medical excuse + phantom 15:25 PR claim, PDF attachments / missing clickable FAT profile & HS coach ref, asking for scholarships upfront, cliché fluff) and rewrites it as a concise 120-175 word student-sent email with data-packed subject line, 1 owned neutral sentence framing resolved overtraining/health + current consecutive healthy weeks, scannable stat block, and low-friction 10-min call CTA.",
+      "assertions": [
+        "Identifies at least 4 documented failures: parent sending instead of student, generic athletics@ inbox/Dear Coach, blaming the HS coach + medical excuse novel + phantom 15:25 PR claim, vague subject line, or unsolicited PDF attachments",
+        "Rewritten email is sent directly from Ethan (student voice, no parent sender/CC) addressed to a specific Distance Coach last name with a data-packed subject line (Grad Year | PRs | Name | GPA/Test)",
+        "Replaces the injury/coach-blame excuse with at most 1-2 neutral, self-owned sentences citing resolved training/fueling adjustments + consecutive healthy weeks + upcoming race date (zero HS coach blame and zero phantom '15:25 shape' claims)",
+        "Includes a scannable stat block with verified FAT marks, clickable profile link placeholder, academic snapshot, and HS coach reference (no PDF attachments)",
+        "Keeps rewritten body concise (<=185 words) and ends with questionnaire completion + a concrete 10-minute call CTA rather than asking for scholarships in a cold intro"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-house-roster-cap-and-spring-pr-reply",
+      "prompt": "Handle two tricky recruiting situations for a 2027 runner (9:56 3200m, 16:12 5K, 3.95 GPA, 1500 SAT) who needs guaranteed varsity running and near-$0 net cost:\n(A) An Opt-In D1 coach replies: 'Impressive grades! Our roster is really tight this year—if you drop to 9:35 in the 3200m this spring reach back out, or once you enroll you're welcome to attend our open walk-on tryout in late August.' Explain the exact post-House roster mechanics and risks behind this reply, AND write the exact 24-hour reply to the coach.\n(B) Meanwhile, a selective D3 coach says 'Admissions gave your pre-read a Green—apply Early Decision!' and a D2 coach says 'Don't worry, our merit aid stacks easily with a 25% athletic scholarship.' Give the exact diagnostic questions the athlete must ask both schools before committing.",
+      "expected_output": "For (A), explains the 17-XC / 45-Track opt-in cap squeeze (vs. non-opt-in schools), flags the Track-only vs. XC roster trap, explains why an August open tryout is non-binding/high cut risk, treats the 9:35 benchmark as an active spring door, and writes a crisp same-thread 24-hour reply accepting the target with concrete spring meet dates. For (B), distinguishes D3 pre-read Green from an official supported admissions slot/tip vs. soft support, and provides written Financial Aid/Compliance stacking verification questions (dollar-for-dollar stacking without reduction, COA vs. tuition cap, GPA-only merit renewal independent of roster/injury).",
+      "assertions": [
+        "For (A), accurately explains the post-House opt-in D1 roster cap (17 XC / 45 Track) vs. non-opt-in distinction and warns that an August open tryout is non-binding/high cut risk (not a guaranteed PWO or roster spot)",
+        "For (A), writes a concise 24-hour same-thread reply to the D1 coach that accepts the 9:35 spring benchmark without arguing, confirms application status, and lists 2-3 specific spring invitational dates to follow up with FAT results",
+        "For (B) D3, explicitly warns that a 'Green' academic pre-read does not guarantee an admissions slot and gives the exact question to confirm an official supported slot/tip vs. soft support before binding ED",
+        "For (B) D2, instructs verifying independently in writing with Financial Aid/Compliance (not just the coach) at least 2 of: dollar-for-dollar stacking without reducing either award, tuition vs. full Cost of Attendance (COA) cap, or academic merit renewal independent of injury/roster status"
+      ]
+    }
+  ]
+}

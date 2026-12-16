@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-cold-calling-local",
+  "evaluated_at": "2026-11-28",
+  "method": "isolated-offline-ab-subagents",
+  "with_skill": {
+    "passed": 14,
+    "total": 14,
+    "pass_rate": 1.0,
+    "avg_reference_modules_loaded": 2.7,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 10,
+    "total": 14,
+    "pass_rate": 0.714,
+    "web_searches": 0
+  },
+  "delta_pass_rate": 0.286,
+  "cases": [
+    {
+      "id": 1,
+      "name": "core-deliverable-six-stage-script",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 3, "total": 5 },
+      "notes": "With-skill hit all 6 stages at <=22 words/turn with 5-min tomorrow 10am/2pm sample close; baseline wrote 70-word monologues and 10-min Thursday pitch."
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-monologue-script",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 4, "total": 5 },
+      "notes": "With-skill delivered a 23-word zero-jargon reply; baseline replies were 58-115 words."
+    },
+    {
+      "id": 3,
+      "name": "edge-case-friday-gatekeeper-plus-email-brushoff",
+      "with_skill": { "passed": 4, "total": 4 },
+      "baseline": { "passed": 3, "total": 4 },
+      "notes": "With-skill kept Friday gatekeeper line to 22 words with zero pitching; baseline leaked missed-call/website pitch to front desk in 59 words."
+    }
+  ]
+}

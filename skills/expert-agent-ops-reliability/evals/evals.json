@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-agent-ops-reliability",
+  "evals": [
+    {
+      "id": 1,
+      "type": "core_deliverable",
+      "prompt": "Design the exact Antigravity plugin layout, hooks.json, and Stop hook safety logic for an automatic coding verification plugin (proof-engine) on Windows that prevents the agent from claiming 'done' without verifying code edits, without ever getting stuck in an infinite loop or breaking on non-coding chats.",
+      "assertions": [
+        "Places hooks.json directly at the plugin root (<plugin>/hooks.json), explicitly avoiding hooks/hooks.json",
+        "Uses grouped matcher+hooks array for PostToolUse and a flat handler array for Stop",
+        "Uses Windows cmd /c compatible command invocation (e.g. python scripts/...) rather than POSIX ./script.sh",
+        "Stop hook checks continuationActive == true and terminationReason == 'NO_TOOL_CALL' before returning decision='continue'",
+        "Includes a bounded reminder cap (at most once per edit fingerprint) and bypasses non-coding chats",
+        "Guards against stale proofs (invalidates prior passing test on subsequent code edits) and vacuous 0-test passes (e.g. pytest exit 5 / no tests collected)"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "diagnosis_improvement",
+      "prompt": "Audit this broken Antigravity reliability plugin setup and list every silent failure or dangerous bug with exact fixes: (1) Plugin at ~/.gemini/config/plugins/my-ops/ has plugin.json containing {\"name\":\"gameplan-os\",\"autoEnable\":true,\"suggestedPrompts\":[\"a\",\"b\",\"c\",\"d\"]}; (2) Hooks are in ~/.gemini/config/plugins/my-ops/hooks/hooks.json with SessionStart written as [{\"matcher\":\"*\",\"hooks\":[{\"command\":\"./scripts/start.sh\"}]}]; (3) Its reflexion script appends every single tool error directly to ~/.gemini/config/GEMINI.md; (4) Its repo memory script writes .cortex.json inside every git repo on SessionStart.",
+      "assertions": [
+        "Catches plugin name collision with existing 'gameplan-os' plugin (causes silent drop) and unknown top-level field 'autoEnable' plus >3 suggestedPrompts truncation",
+        "Catches wrong native plugin hooks path (hooks/hooks.json silently ignored; must be root hooks.json)",
+        "Catches SessionStart schema mismatch (must be flat handler list, not grouped matcher+hooks) AND Windows cmd /c incompatibility of ./scripts/start.sh",
+        "Catches rule bloat from appending every single error to GEMINI.md (24KB per-file / 20,000-token budget risk) and recommends scope routing + Jaccard deduplication + Twice-Corrected promotion",
+        "Catches git status pollution / PII leak risk from writing .cortex.json inside tracked git repos on SessionStart and recommends external canonical storage under ~/.gemini/antigravity/agent-ops/repos/<id>/"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "edge_case",
+      "prompt": "A user runs Antigravity on Windows across both git repositories and plain non-git folders (like a college-applications folder), and sometimes opens their home directory or an empty folder. How should repo-cortex handle staleness detection, Windows file persistence, and SessionStart context injection so it stays under 200ms, never corrupts data, never spams empty/home directories, and stays cleanly separated from global expertise-engine packages?",
+      "assertions": [
+        "Defines clear boundary: global expertise-engine holds transferable domain mastery while repo-cortex holds per-repo commands, architecture map, invariants, and gotchas",
+        "Skips indexing for empty folders, filesystem roots, and bare home directory (~)",
+        "Uses deterministic staleness fingerprinting (git HEAD read directly + root manifest hashes + top-level entries) with bounded scan while preserving curated decisions/gotchas on refresh",
+        "Uses Windows-safe atomic writes (same-dir tempfile + fsync + retry os.replace) and secret scanning before writing canonical cortex.json and derived read-only SUMMARY.md (<=120 lines)",
+        "Caps SessionStart injection to a concise progressive-disclosure briefing (<=20 lines) pointing to full SUMMARY.md on demand"
+      ]
+    }
+  ]
+}

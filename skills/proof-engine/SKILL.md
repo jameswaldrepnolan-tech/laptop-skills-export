@@ -59,7 +59,3 @@ python3 ~/.gemini/skills/proof-engine/scripts/proof_cli.py receipt --repo . \
 - **Pre-Completion Verification Workflow**: [workflows/verify-before-done.md](workflows/verify-before-done.md)
 - **Verification Standards & Diff Audit Reference**: [references/verification-standards.md](references/verification-standards.md)
 - **Learnings Log**: [LEARNINGS.md](LEARNINGS.md)
-
-## When NOT to Use
-
-Do NOT use for pure brainstorming, read-only Q&A, or single-line typo/comment edits with no behavioral impact.

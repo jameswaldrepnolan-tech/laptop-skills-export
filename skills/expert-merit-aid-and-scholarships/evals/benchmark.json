@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-merit-aid-and-scholarships",
+  "evaluated_at": "2026-11-28",
+  "method": "isolated-offline-ab-subagents",
+  "with_skill": {
+    "passed": 14,
+    "total": 14,
+    "pass_rate": 1.0,
+    "avg_reference_modules_loaded": 2.7,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 8,
+    "total": 14,
+    "pass_rate": 0.571,
+    "web_searches": 0
+  },
+  "delta_pass_rate": 0.429,
+  "cases": [
+    {
+      "id": 1,
+      "name": "core-offer-comparison-and-fl-stacking-math",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 2, "total": 5 },
+      "notes": "With-skill cleanly stripped $39K debt/Work-Study, caught the $5K FAS tuition-only swap ($6,000 billed net cost), cited NC's lack of anti-displacement law & 34 CFR 673.5, and separated Excluded Self-Help in the table; baseline hedged that Bright Futures could refund cash on a tuition-only waiver, omitted NC's statutory status, and omitted Excluded Self-Help from the comparison table."
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-merit-appeal-and-school-strategy",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 3, "total": 5 },
+      "notes": "With-skill hit all 4 appeal flaws + clean 220-word student-voiced Admissions email, UA/NAU NRP discontinuations, A&S vs. capacity-capped Engineering merit pool odds, and DoD SMART 10 U.S.C. 4093 5-year bankruptcy non-dischargeability; baseline missed capacity-capped Engineering merit odds and DoD SMART's statutory bankruptcy restriction."
+    },
+    {
+      "id": 3,
+      "name": "edge-case-displacement-state-laws-and-css-profile-traps",
+      "with_skill": { "passed": 4, "total": 4 },
+      "baseline": { "passed": 3, "total": 4 },
+      "notes": "With-skill nailed MD public vs. CA Pell-only anti-displacement scope, FL private stacking + donor workarounds, and Fordham's mandatory FAFSA+CSS disbursement requirement (while skipping forms at need-aware CWRU); baseline misadvised skipping CSS Profile at Fordham. Baseline surfaced multi-sibling CSS Profile & COA adjustment nuances, which were promoted into references/ and LEARNINGS.md."
+    }
+  ]
+}

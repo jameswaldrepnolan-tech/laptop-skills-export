@@ -1,11 +1,7 @@
 ---
 name: frontend-design
-description: Intentional, non-templated visual design guidance when building or reshaping Gameplan UI.
-metadata:
-    category: design
-    freshness: low
-    last_verified: "2026-11-30"
-license: MIT
+description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+license: Complete terms in LICENSE.txt
 ---
 
 # Frontend Design
@@ -73,7 +69,3 @@ Use active voice as default. A CTA says exactly what happens when it is used: "S
 Treat failure and emptiness as moments for direction, not mood. Explain what went wrong and how to fix it, in the interface's voice rather than a person's. Errors don't apologize, and they are never vague about what happened. An empty screen is an invitation to act.
 
 Keep the tone conversational: plain verbs, sentence case, no filler, with tone matched to the brand and the audience. Let each written element do exactly one job.
-
-## When NOT to Use
-
-Do NOT use for backend APIs, database migrations, CLI tools, or non-visual refactoring.

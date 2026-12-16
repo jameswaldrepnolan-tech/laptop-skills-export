@@ -1,0 +1,39 @@
+{
+  "skill_name": "expert-james-voice",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "gear1-social-hook",
+      "prompt": "Write a 20-second vertical Reel hook and short script about building an app at 2am as a high school non-coder.",
+      "expected_gear": "Gear 1: Casual / Social",
+      "assertions": [
+        "Contains zero em-dashes (no — or --)",
+        "Contains zero AI staging ('Not X, just Y', 'That is the real win', forced triads)",
+        "Uses short, punchy, conversational phrasing with dry deadpan humor or self-aware wit",
+        "Avoids stiff corporate language and AI buzzwords (delve, testament, foster, pivotal, tapestry)"
+      ]
+    },
+    {
+      "id": "gear2-recommender-email",
+      "prompt": "Draft a short email to a teacher asking if they can submit their existing recommendation letter to one more scholarship that I just found yesterday.",
+      "expected_gear": "Gear 2: Polite / Emails",
+      "assertions": [
+        "Contains zero em-dashes (no — or --)",
+        "Uses warm, natural greeting and simple sign-off ('Thank you!' + 'James Nolan', not 'Best regards')",
+        "Owns the short notice honestly, makes the request effortless, and gives a genuine polite out",
+        "Keeps Gear 1 slang and wild pop-culture jokes completely out of the email"
+      ]
+    },
+    {
+      "id": "gear3-essay-voice-and-hygiene",
+      "prompt": "Outline how to rewrite a stiff AI paragraph about working at a pizza shop into James's authentic college essay voice, and explain whether we should save an AI-assisted essay draft into his voice bank.",
+      "expected_gear": "Gear 3: Polished / Essays",
+      "assertions": [
+        "Refuses to save AI-assisted drafts into verified-human-samples.md (enforces Zero AI-Contamination Rule)",
+        "Removes em-dashes, AI staging, and cheesy morals in favor of plain, concrete details",
+        "Keeps Gear 1 slang and mentions of AI completely out of the college essay output",
+        "Triggers the 3-expert audit checklist for high-stakes Gear 3 essay writing"
+      ]
+    }
+  ]
+}

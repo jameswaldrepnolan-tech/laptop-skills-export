@@ -5,7 +5,7 @@ This example illustrates how a real subject package stays token-efficient while 
 ## 1. Directory Layout (Modular, Never Monolithic)
 
 ```text
-~/.gemini/skills/expert-hvac-websites/
+~/.gemini/config/skills/expert-hvac-websites/
 ├── SKILL.md                              # ~120 lines: triggers, core rules, gotchas, router
 ├── INDEX.md                              # ~45 lines: keyword -> file table
 ├── LEARNINGS.md                          # Verified post-launch findings
@@ -21,7 +21,8 @@ This example illustrates how a real subject package stays token-efficient while 
 ├── examples/
 │   └── hero-before-after.md              # Annotated weak generic hero vs. high-converting hero
 └── evals/
-    └── evals.json                        # 3 realistic test prompts + objective assertions
+    ├── evals.json                        # 3 realistic test prompts + objective assertions
+    └── benchmark.json                    # Verified A/B pass-rate summary
 ```
 
 ## 2. How Selective Retrieval Works in Practice
@@ -35,4 +36,4 @@ Suppose the user says: *"Improve the hero section of our AC repair page so mobil
    - `examples/hero-before-after.md`
 3. It **skips** `references/local-seo-gbp.md`, `templates/`, and unrelated files — saving ~60%+ context tokens.
 4. It **does not** search the web because the loaded modules already answer emergency mobile hero conversion.
-5. It directly rewrites the hero (sticky click-to-call, response-time promise, transparent dispatch fee, nearby trust badge, 48px+ tap targets) and checks its work against `workflows/build-hvac-landing-page.md` before responding.
+5. It directly rewrites the hero and checks its work against `workflows/build-hvac-landing-page.md` before responding.

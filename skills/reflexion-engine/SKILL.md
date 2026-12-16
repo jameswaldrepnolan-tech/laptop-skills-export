@@ -64,7 +64,3 @@ python3 ~/.gemini/skills/reflexion-engine/scripts/debrief_cli.py ledger archive 
 - **Routing, Provenance & Anti-Bloat Reference**: [references/routing-and-provenance.md](references/routing-and-provenance.md)
 - **HITL Proposal Template**: [templates/debrief-proposal.md](templates/debrief-proposal.md)
 - **Learnings Log**: [LEARNINGS.md](LEARNINGS.md)
-
-## When NOT to Use
-
-Do NOT use after routine, smooth single-turn tasks with no errors, retries, or user corrections.

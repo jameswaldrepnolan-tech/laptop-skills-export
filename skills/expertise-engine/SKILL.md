@@ -1,15 +1,20 @@
 ---
 name: expertise-engine
-description: Global reusable system for acquiring, structuring, retrieving, applying, evaluating, and evolving deep subject expertise. Use whenever the user asks to "become an expert in X", "research X deeply", "build expertise on X", "apply your expertise in X", "use your expertise to improve/build Y", "update your knowledge of X", or invokes /expert. Also use when a task requires domain mastery where a reusable knowledge package should be consulted, created, or updated without repeating research or bloating context.
-metadata:
-    author: antigravity-user
-    scope: global
-    version: 1.0.0
-    category: knowledge-management
-    freshness: medium
-    last_verified: "2026-11-30"
+description: >-
+  Global reusable system for acquiring, structuring, retrieving, applying,
+  evaluating, and evolving deep subject expertise. Use whenever the user asks
+  to "become an expert in X", "research X deeply", "build expertise on X",
+  "apply your expertise in X", "use your expertise to improve/build Y",
+  "update your knowledge of X", or invokes /expert. Also use when a task
+  requires domain mastery where a reusable knowledge package should be
+  consulted, created, or updated without repeating research or bloating context.
 license: MIT
+metadata:
+  author: antigravity-user
+  version: "1.0.0"
+  scope: global
 ---
+
 # Expertise Engine
 
 A modular, token-efficient system for turning rigorous research into persistent, reusable, evidence-backed subject expertise packages (`expert-<subject-slug>`), and applying them directly to real work.
@@ -26,7 +31,7 @@ Determine the active mode from the user's request — do not ask unnecessary que
 | "Test/verify your expertise in X", before finalizing a new package | **Evaluate** | [workflows/evaluate-expertise.md](workflows/evaluate-expertise.md) |
 
 If the user asks to "research anything you need and apply your expertise to this project":
-1. Check existing packages first (`python3 scripts/expertise_cli.py list` or [INDEX.md](INDEX.md)).
+1. Check existing packages first (`python scripts/expertise_cli.py list` or [INDEX.md](INDEX.md)).
 2. If a package exists, run **Apply** and research only unresolved gaps.
 3. If no package exists and the domain will recur, run a focused **Acquire** scoped to the needed subdomains, then **Apply**.
 
@@ -42,40 +47,36 @@ If the user asks to "research anything you need and apply your expertise to this
 
 ## Where Knowledge Lives
 
-- **Skills root** (auto-detected by `expertise_cli.py root`): `~/.gemini/skills/` in Antigravity Cloud/VM (or `~/.gemini/config/skills/` in local IDE/CLI installs).
-- **Engine skill**: `~/.gemini/skills/expertise-engine/`
-- **Subject packages**: `~/.gemini/skills/expert-<subject-slug>/`
+- **Engine skill**: `~/.gemini/config/skills/expertise-engine/`
+- **Subject packages**: `~/.gemini/config/skills/expert-<subject-slug>/`
   - Each subject is a standalone Agent Skill (auto-discoverable by Antigravity) with `SKILL.md`, `INDEX.md`, `LEARNINGS.md`, `references/`, `workflows/`, `templates/`, `examples/`, and `evals/evals.json`.
   - Also register new/updated subject packages with `save_skill` / `update_skill` when available in the runtime so active discovery stays in sync.
 
 ## Helper CLI (`scripts/expertise_cli.py`)
 
-Use the bundled Python CLI to avoid manual boilerplate and token waste (automatically resolves the active skills root from its own install directory, or via `ANTIGRAVITY_SKILLS_ROOT` / `--root`):
+Use the bundled Python CLI (`python` on Windows, `python3` on macOS/Linux) to avoid manual boilerplate and token waste:
 
 ```bash
-# Print the resolved global skills directory
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py root
-
 # List installed subject expertise packages
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py list
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py list
 
 # Search across all subject INDEX.md files by keyword
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py search "<keywords>"
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py search "<keywords>"
 
 # Scaffold a new subject expertise package
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py scaffold <subject-slug> \
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py scaffold <subject-slug> \
   --title "<Human Title>" --description "<Trigger-rich description>"
 
 # Validate spec compliance, line/token budgets, freshness, links, and secret hygiene
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py validate \
-  ~/.gemini/skills/expert-<subject-slug>
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py validate \
+  ~/.gemini/config/skills/expert-<subject-slug>
 
 # Check freshness TTLs across all packages (high=30d, medium=90d, low=365d)
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py check-freshness
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py check-freshness
 
 # Append a verified (or hypothesis) learning to LEARNINGS.md (secret-audited)
-python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py learn \
-  ~/.gemini/skills/expert-<subject-slug> \
+python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py learn \
+  ~/.gemini/config/skills/expert-<subject-slug> \
   --title "<Title>" --pattern "<Pattern>" --rule "<Rule>" --evidence "<Evidence>"
 ```
 

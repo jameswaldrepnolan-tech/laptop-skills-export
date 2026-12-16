@@ -1,14 +1,19 @@
 ---
 name: expert-antigravity-prompting
-description: Expert guidance for writing high-precision prompts, rules, skills, verification loops, and multi-agent workflows for Google Antigravity (App, CLI, IDE). Use when crafting, auditing, or improving Antigravity prompts, AGENTS.md/rules files, slash command strategies (/plan, /grill-me, /goal, /boost, /swarm, /teamwork, /compact), or fixing agent loops and hallucinations.
-metadata:
-    created_by: expertise-engine
-    freshness: high
-    last_verified: "2026-11-28"
-    version: 1.0.0
-    category: prompting-and-config
+description: >-
+  Expert guidance for writing high-precision prompts, rules, skills,
+  verification loops, and multi-agent workflows for Google Antigravity (App,
+  CLI, IDE). Use when crafting, auditing, or improving Antigravity prompts,
+  AGENTS.md/rules files, slash command strategies (/plan, /grill-me, /goal,
+  /boost, /swarm, /teamwork, /compact), or fixing agent loops and hallucinations.
 license: MIT
+metadata:
+  created_by: expertise-engine
+  version: "1.0.0"
+  last_verified: "2026-11-28"
+  freshness: "high"
 ---
+
 # Antigravity Prompting — Expert Package
 
 ## How to Use This Knowledge Base (Selective Loading)
@@ -43,7 +48,7 @@ license: MIT
 - **Silent rule discard**: Every `.agents/rules/*.md` file MUST have valid YAML frontmatter with snake_case `trigger:` (`always_on`, `model_decision`, `glob`, `manual`). Missing frontmatter or camelCase (`alwaysOn`, `modelDecision`) causes Antigravity to **silently ignore** the rule.
 - **Flat rule scanning**: Antigravity scans only immediate `.md` children of `.agents/rules/` (nested subfolders are ignored unless registered in `.agents/rules.json`).
 - **Removed legacy commands**: `/planning` and `/fast` were removed in CLI v1.1.0 — use `Shift+Tab` mode cycling or `/plan` instead.
-- **Glob YAML quoting**: In rule frontmatter, always quote globs starting with `*` (`globs: "*.ts, *.tsx"`) or YAML parses `*` as an alias anchor.
+- **Glob YAML quoting**: In rule frontmatter, always quote globs starting with `*` (`globs: "**/*.ts, **/*.tsx"`) or YAML parses `*` as an alias anchor.
 - **Weakened test assertions**: Agents can make tests pass by loosening assertions. Always instruct "do not weaken or delete existing assertions" and inspect test diffs first (or use a cross-model `@verifier` in `/swarm`).
 
 ## Quick Module Router

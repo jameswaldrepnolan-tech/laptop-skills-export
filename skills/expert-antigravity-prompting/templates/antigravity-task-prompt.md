@@ -1,7 +1,5 @@
 # Template: High-Precision Antigravity Task Prompt
 
-Adapt and delete optional sections not needed for the task.
-
 ```text
 [/plan | /grill-me | /boost | /swarm | /goal — choose one or omit for simple edits]
 

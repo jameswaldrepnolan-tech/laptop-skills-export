@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-admissions-essay-craft",
+  "evaluated_at": "2026-11-28",
+  "method": "isolated-offline-ab-subagents",
+  "with_skill": {
+    "passed": 14,
+    "total": 14,
+    "pass_rate": 1.0,
+    "avg_reference_modules_loaded": 2.7,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 10,
+    "total": 14,
+    "pass_rate": 0.714,
+    "web_searches": 0
+  },
+  "delta_pass_rate": 0.286,
+  "cases": [
+    {
+      "id": 1,
+      "name": "core-why-us-and-common-app-activity",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 5, "total": 5 },
+      "notes": "Both passed all 5 assertions on exact limits (237w vs 235w; 37c/141c vs 29c/147c) and honest framing; with-skill additionally avoided rule-of-three neat-bow closing, flagged Common App AI-fraud policy, and reminded on Same-School Portfolio non-repetition."
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-ai-merit-essay",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 4, "total": 5 },
+      "notes": "With-skill hit 235w, 0 em-dashes, 0 AI clichés, explicit E. Bronson Ingram donor ethos, and understated teen close; baseline closed with neat-bow corporate moralizing ('Stocking shelves taught me... operational discipline') and omitted Ingram donor ethos and AI-fraud framing."
+    },
+    {
+      "id": 3,
+      "name": "edge-case-zero-ai-scholarship-and-no-repetition",
+      "with_skill": { "passed": 4, "total": 4 },
+      "baseline": { "passed": 1, "total": 4 },
+      "notes": "With-skill enforced Ethical Zero-AI Coaching (placeholder outline + 5 voice questions + Live Más past-12-month action beat + 120s cues), Same-School Zero-Repetition Matrix, Challenges & Circumstances 250w quarantine + 20/80 Phoenix Ratio, and the 300w Additional Info cap; baseline leaked verbatim Live Más hook prose, missed the past-12-month Live Más beat, missed Challenges & Circumstances (misrouting ACL to Additional Info), and missed Common App's 650w->300w Additional Info cap reduction."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-ncaa-distance-recruiting",
+  "evaluated_at": "2026-11-28",
+  "method": "isolated-offline-ab-subagents",
+  "with_skill": {
+    "passed": 14,
+    "total": 14,
+    "pass_rate": 1.0,
+    "avg_reference_modules_loaded": 3.0,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 7,
+    "total": 14,
+    "pass_rate": 0.5,
+    "web_searches": 0
+  },
+  "delta_pass_rate": 0.5,
+  "cases": [
+    {
+      "id": 1,
+      "name": "core-coach-email-and-target-tiering",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 3, "total": 5 },
+      "notes": "With-skill hit all 5 assertions with a 152-word email, questionnaire confirmation, and binary 10-min Tue/Thu CTA; baseline wrote a ~275-word email with a hedged questionnaire line and vague 'next couple of weeks' CTA."
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-bad-email-and-injury-excuse",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 2, "total": 5 },
+      "notes": "With-skill used the 1-sentence Ownership + Proof formula, included HS coach reference + FAT marks in a 150-word email with binary CTA; baseline wrote >200 words, omitted HS coach reference and resolved training/healthy-weeks/race-date proof, and gave a soft non-binary CTA."
+    },
+    {
+      "id": 3,
+      "name": "edge-case-house-roster-cap-and-spring-pr-reply",
+      "with_skill": { "passed": 4, "total": 4 },
+      "baseline": { "passed": 2, "total": 4 },
+      "notes": "With-skill covered opt-in (17/45) vs. non-opt-in D1, the Track-only loophole, a 24h same-thread reply with app status and 3 spring FAT dates, D3 slot/tip vs. pre-read distinction, and written D2 Financial Aid stacking checks; baseline missed non-opt-in arbitrage and omitted app status and spring meet dates in the coach reply."
+    }
+  ]
+}

@@ -6,7 +6,6 @@ metadata:
     last_verified: "2026-11-28"
     parent_skill: expertise-engine
     subject: agent-self-improvement
-    category: agent-engineering
 license: MIT
 ---
 # Agent Session Post-Mortem & Self-Improvement Systems — Expert Package

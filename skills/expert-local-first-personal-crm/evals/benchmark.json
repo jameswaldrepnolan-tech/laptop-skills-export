@@ -1,0 +1,42 @@
+{
+  "skill_name": "expert-local-first-personal-crm",
+  "evaluated_at": "2026-11-28",
+  "method": "isolated-offline-ab-subagents",
+  "with_skill": {
+    "passed": 14,
+    "total": 14,
+    "pass_rate": 1.0,
+    "avg_reference_modules_loaded": 2.7,
+    "web_searches": 0
+  },
+  "baseline": {
+    "passed": 6,
+    "total": 14,
+    "pass_rate": 0.429,
+    "web_searches": 0
+  },
+  "delta_pass_rate": 0.571,
+  "cases": [
+    {
+      "id": 1,
+      "name": "core-refactor-architecture-spec",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 0, "total": 5 },
+      "notes": "With-skill delivered normalized JSON+Zod with <5k threshold vs SQLite, 6-step Windows atomic writes, shared pure core with injected todayIso, 2-layer calm non-coder UX, and data/example vs data/private isolation; baseline jumped to SQLite, designed a 5-view Kanban UI without Top 3 / archive toggle / em-dash guard, and omitted synthetic fixtures."
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-buggy-tracker",
+      "with_skill": { "passed": 5, "total": 5 },
+      "baseline": { "passed": 4, "total": 5 },
+      "notes": "With-skill fixed all 5 defect classes including corrupt-store quarantine with write-halt lock and versioned Zod migrations; baseline caught most bugs (and surfaced Host/Origin CSRF hardening, promoted to skill) but omitted corrupt-file quarantine."
+    },
+    {
+      "id": 3,
+      "name": "edge-case-unversioned-live-migration",
+      "with_skill": { "passed": 4, "total": 4 },
+      "baseline": { "passed": 2, "total": 4 },
+      "notes": "With-skill enforced external backup, .gitignore covering CORE_MEMORY.md/backups/data/private before commit #1, read-only legacy-v1 on rebuild/v2, and automated parity + gitleaks/PII gates; baseline missed CORE_MEMORY.md in .gitignore and relied on manual parity + optional gitleaks."
+    }
+  ]
+}

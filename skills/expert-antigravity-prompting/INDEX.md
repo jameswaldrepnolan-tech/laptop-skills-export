@@ -36,3 +36,4 @@ Load **only** the 1–3 files relevant to the active task.
 | :--- | :--- | :--- |
 | [LEARNINGS.md](LEARNINGS.md) | Verified Antigravity traps, corrections, and hypotheses | Before major deliverables; after discovering new Antigravity quirks |
 | `evals/evals.json` | 3 realistic test tasks & objective assertions | Validating or updating this expertise package |
+| `evals/benchmark.json` | Verified offline A/B benchmark results | Checking pass rates vs. baseline |

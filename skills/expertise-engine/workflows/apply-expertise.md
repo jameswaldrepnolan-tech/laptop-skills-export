@@ -8,9 +8,9 @@ Do not lecture the user with a summary of principles when they asked for a deliv
 
 ## Step 1: Locate the Right Modules (Zero-Bloat Retrieval)
 
-1. Identify the matching subject package (`~/.gemini/skills/expert-<subject-slug>/`) via `list_skills`, `expertise-engine/INDEX.md`, or:
+1. Identify the matching subject package (`~/.gemini/config/skills/expert-<subject-slug>/`) via `list_skills`, `expertise-engine/INDEX.md`, or:
    ```bash
-   python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py search "<task keywords>"
+   python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py search "<task keywords>"
    ```
 2. Read the subject's `SKILL.md` (core principles + decision rules) and `INDEX.md` (module map).
 3. Select **only** the 1–3 files in `references/`, `workflows/`, `templates/`, or `examples/` that directly govern the current task.
@@ -29,7 +29,7 @@ Check freshness and coverage before browsing the web:
 ## Step 3: Execute with Domain Mastery
 
 1. Follow the relevant file in `workflows/` and adapt any matching file in `templates/`.
-2. Make explicit expert trade-offs grounded in the loaded `references/` (e.g., for an HVAC landing page, actively apply conversion psychology, emergency-intent hierarchy, trust signals, local SEO, mobile tap targets, and speed — don't just list them).
+2. Make explicit expert trade-offs grounded in the loaded `references/`.
 3. Avoid the documented failure modes and gotchas from `SKILL.md` and `LEARNINGS.md`.
 
 ## Step 4: Pre-Delivery Expert Quality Review
@@ -37,7 +37,7 @@ Check freshness and coverage before browsing the web:
 Before presenting significant work to the user, run an internal check against the subject's quality checklist (in `workflows/` or `SKILL.md`):
 - **Accuracy**: Are facts, numbers, and technical choices aligned with verified evidence?
 - **Decision quality**: Did we apply the subject's decision rules and trade-offs?
-- **Completeness**: Are critical domain elements (edge cases, accessibility, objection handling, etc.) present?
+- **Completeness**: Are critical domain elements present?
 - **Practicality**: Is the deliverable immediately usable rather than theoretical?
 
 Fix any failed checks silently before returning the final output.
@@ -47,8 +47,8 @@ Fix any failed checks silently before returning the final output.
 After any significant task, ask: *"Did this task reveal a durable correction, edge case, or better default that isn't already in the package?"*
 - If **yes**, log it in one deterministic, secret-audited command (no manual markdown wrangling):
   ```bash
-  python3 ~/.gemini/skills/expertise-engine/scripts/expertise_cli.py learn \
-    ~/.gemini/skills/expert-<subject-slug> \
+  python ~/.gemini/config/skills/expertise-engine/scripts/expertise_cli.py learn \
+    ~/.gemini/config/skills/expert-<subject-slug> \
     --title "<Short Title>" --pattern "<Failure mode>" \
     --rule "<Correction>" --evidence "<How verified>" --status VERIFIED
   ```

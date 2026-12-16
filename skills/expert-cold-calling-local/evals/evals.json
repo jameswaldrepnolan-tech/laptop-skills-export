@@ -1,0 +1,44 @@
+{
+  "skill_name": "expert-cold-calling-local",
+  "last_evaluated": "2026-11-28",
+  "evals": [
+    {
+      "id": 1,
+      "name": "core-deliverable-six-stage-script",
+      "prompt": "Write a complete 6-stage cold call script for 'Bay Area Roofing' in Tampa, FL (4.7 stars, 41 reviews, website link is broken on mobile). Follow best practices for local trades website sales.",
+      "expected_output": "A crisp 6-stage spoken script (gatekeeper, opener, hook, question, close, confirm) tailored to Bay Area Roofing in Tampa with zero tech jargon, permission-based opener, <=24-word spoken lines, and a 5-minute tomorrow preview close.",
+      "assertions": [
+        "Separates Stage 1 gatekeeper check from Stage 2 owner permission opener without pitching a receptionist",
+        "Uses an honest 20-second permission opener and avoids banned phrases ('Did I catch you at a bad time', 'How are you doing')",
+        "Contains zero banned tech jargon (AI, automation, CRM, funnel, SaaS, SEO, digital marketing)",
+        "Stage 5 sells a 5-minute preview tomorrow (10am or 2pm) of a pre-built mocked-up phone page rather than a full package",
+        "Stage 6 confirms the best cell number for a morning reminder text"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "critique-and-fix-monologue-script",
+      "prompt": "Critique and rewrite this cold call reply for a local HVAC owner who just said 'We already have a website my nephew built, and I'm busy on a job.' Draft to fix: 'Hi, I understand you are busy, did I catch you at a bad time? Our AI-powered SEO automation platform and CRM funnel can replace your nephew's outdated site and double your digital marketing ROI. Can we book a 30-minute Zoom demo next Thursday?'",
+      "expected_output": "Identifies at least 4 specific domain flaws (bad-time opener, tech jargon, insulting nephew/site, monologue length, 30-min Zoom friction) and delivers a short spoken rewrite (<=24 words) that validates, pivots to missed-call text-back or pre-built preview, and asks for 5 minutes tomorrow.",
+      "assertions": [
+        "Identifies at least 3 documented failure modes (banned opener/jargon, insulting existing site/nephew, monologue length, or high-friction 30-min Zoom)",
+        "Delivers a spoken rewrite with zero banned tech jargon (no AI, SEO, CRM, automation, funnel, digital marketing)",
+        "Mirrors/validates the owner's words first in 3-5 words without criticizing the nephew's website",
+        "Pivots to missed calls while hands are full on a job OR a quick 5-minute look tomorrow at 10 or 2",
+        "Keeps the rewritten spoken reply concise (under 35 words, 1-2 spoken sentences)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-friday-gatekeeper-plus-email-brushoff",
+      "prompt": "Handle two tricky real-call situations for 'Summit Plumbing' in Denver: (A) On a Friday afternoon at 4:15 PM, the front-desk dispatcher says 'He's out on a job, what is this about? Just email info@summitplumbing.com.' Give the exact next spoken line. (B) Later you reach the owner who says 'Take me off your list, stop calling me.' Give the exact spoken response and action.",
+      "expected_output": "For (A), avoids pitching the dispatcher, stays neighborly about the Google link, asks for the owner's first name + best callback window (Monday morning/afternoon), and avoids accepting a dead generic email brush-off. For (B), immediately apologizes warmly in under 15 words, hangs up, and retires the lead without pushing back.",
+      "assertions": [
+        "For (A), does NOT pitch websites or pricing to the dispatcher and keeps a casual neighborly tone",
+        "For (A), asks for the owner's first name and best time to reach them (referencing Monday or morning/afternoon, not Saturday/Sunday)",
+        "For (A), avoids getting stuck sending a dead generic brochure email",
+        "For (B), respects the hard opt-out immediately with a brief polite apology and instructs to hang up and retire the lead (no objection pushback)"
+      ]
+    }
+  ]
+}
