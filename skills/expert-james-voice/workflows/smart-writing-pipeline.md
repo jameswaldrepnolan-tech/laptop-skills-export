@@ -20,10 +20,11 @@ Run this workflow automatically whenever drafting, rewriting, or polishing writt
 1. Write directly in the selected Gear using the balanced 5-trait signature (dry wit scaled to Gear, short punchy lines, self-aware humility, natural flow, grounded specifics).
 2. Enforce all universal hard bans immediately: zero em-dashes (`—` / `--`), zero AI staging (`Not X, just Y`, dramatic one-line closers, forced triads), zero AI buzzwords.
 
-## Phase 3: Mandatory Anti-AI Scrub (`humanizer`)
+## Phase 3: Mandatory Deep Anti-AI Scrub (`humanizer`)
 
-1. Apply the `humanizer` skill (§1-§26 pattern check) to every draft before showing it to James.
-2. Verify that removing AI tells did not flatten James's natural rhythm or drop any factual detail.
+1. Apply the `humanizer` skill (§1-§26 pattern check + the **5-Move Deep Human Rewrite Protocol** in `humanizer/references/anti-ai-forensics.md`) to every draft before showing it to James.
+2. Run `python "~/.gemini/config/skills/humanizer/scripts/score_human.py"` on Gear 2/3 drafts and require `verdict == "PASS"` (`score <= 10`, `burstiness_stdev >= 6.0`, zero participial-tail spam, zero formulaic paragraph openers, zero wrap-up-bot endings, zero dropped facts).
+3. Verify that removing AI tells did not flatten James's natural rhythm or drop any factual detail.
 
 ## Phase 4: Conditional 3-Expert Audit (High-Stakes Pieces)
 

@@ -89,3 +89,10 @@
 - **Pattern:** Even without AI buzzwords or em-dashes, AI-polished academic phrasing (`"exposes limits in established explanations"`, `"test and revise their frameworks"`, `"outrun the evidence"`, `"That value is not automatic, however."`, `"pays off"`, `"chasing flashy"`) does NOT sound like James. His real academic writing uses plain, everyday words (`shows`, `means`, `explains`, `goes against`, `turns out to be`), straightforward cause-and-effect sentences (`because`, `so`, `instead of`, `when`), and zero dramatic one-liner pivots or cute metaphors.
 - **Rule:** For IB essays (TOK, English, History, Psych), write in plain, unadorned high-school-senior English matching `TTTC essay.txt`: direct topic sentences, simple verbs, step-by-step logic, and zero pretentious vocabulary (`frameworks`, `generalizable`, `inanimate matter`) or dramatic AI cadence.
 - **Evidence:** `[PROVEN]` Direct user correction + verified human essays.
+
+
+### [2026-12-16] Deep Anti-AI Forensics (Beyond Plain Vocabulary — Kill Structural AI Tells)
+- **Provenance:** Direct user feedback after comparing `TOK_Essay_Final_James_Voice.txt` vs `TOK_Essay_Rougher_Version.txt` (`"ki dont thiunk thats human enough. you have to make it so fucking human. look at what i did for the latest TOK essay then make it better"`).
+- **Pattern:** Swapping big words for plain words is necessary, but NOT enough on its own. AI still leaks through: (1) participial tails (`, showing how...`, `, forcing scientists to...`, `, arguing that...`), (2) symmetric paragraph lengths + "wrap-up bot" summary sentences at the end of every paragraph, (3) uniform medium sentence lengths (`stdev < 6.0`) with too few short 4–9 word punch sentences, and (4) formulaic paragraph openers (`However,`, `At the same time,`, `Ultimately,`).
+- **Rule:** Every Gear 2/3 draft must pass the **5-Move Deep Human Rewrite Protocol** (`humanizer/references/anti-ai-forensics.md`) and score `verdict == "PASS"` (`score <= 10`, `burstiness_stdev >= 6.0`) on `humanizer/scripts/score_human.py`.
+- **Evidence:** `[PROVEN]` Calibrated directly against James's `TOK_Essay_Rougher_Version.txt` vs `TOK_Essay_Final_James_Voice.txt`.

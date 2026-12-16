@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic AI-tell, Unicode residue, and fact-preservation scorer (0-100, lower = more human)."""
+"""Deep Anti-AI Forensics & Human Cadence Scorer (0-100, lower = more human)."""
 
 import argparse
 import json
@@ -18,6 +18,7 @@ INVISIBLE_CHARS = {
 
 STAGING_PATTERNS = [
     (r"\bnot just\b", "staging:not_just", 10),
+    (r"\bnot only\b[^.]{1,80}\bbut\b", "staging:not_only_but", 10),
     (r"\bit(?:'s| is) not\b", "staging:its_not", 10),
     (r"\bat its core\b", "staging:at_its_core", 10),
     (r"\ba testament to\b", "cliche:testament_to", 12),
@@ -34,6 +35,37 @@ STAGING_PATTERNS = [
     (r"\bunlock(?:ing|ed|s)?\b", "cliche:unlock", 8),
 ]
 
+ACADEMIC_INFLATION_PATTERNS = [
+    (r"\bunderscores?\b", "inflation:underscores", 7),
+    (r"\billuminates?\b", "inflation:illuminates", 7),
+    (r"\bnuanced\b", "inflation:nuanced", 6),
+    (r"\bmultifaceted\b", "inflation:multifaceted", 8),
+    (r"\bintricate\b", "inflation:intricate", 6),
+    (r"\brealm\b", "inflation:realm", 7),
+    (r"\blandscape\b", "inflation:landscape", 6),
+    (r"\bbeacon\b", "inflation:beacon", 8),
+    (r"\bcornerstone\b", "inflation:cornerstone", 8),
+    (r"\bcatalyst\b", "inflation:catalyst", 7),
+    (r"\binterplay\b", "inflation:interplay", 8),
+    (r"\bmyriad\b", "inflation:myriad", 8),
+    (r"\bplethora\b", "inflation:plethora", 8),
+    (r"\bfurthermore\b", "inflation:furthermore", 7),
+    (r"\bmoreover\b", "inflation:moreover", 7),
+    (r"\badditionally\b", "inflation:additionally", 6),
+    (r"\bnevertheless\b", "inflation:nevertheless", 6),
+    (r"\bultimately\b", "inflation:ultimately", 6),
+    (r"\brigorous(?:ly)?\b", "inflation:rigorous", 5),
+    (r"\bcompelling\b", "inflation:compelling", 5),
+    (r"\bcomprehensive\b", "inflation:comprehensive", 5),
+    (r"\bbypassing\b", "inflation:bypassing", 4),
+    (r"\binferred\b", "inflation:inferred", 4),
+    (r"\banomaly\b", "inflation:anomaly", 4),
+    (r"\bcontested\b", "inflation:contested", 4),
+    (r"\bcarries a real trade-?off\b", "inflation:carries_tradeoff", 6),
+    (r"\bexposes a major\b", "inflation:exposes_major", 6),
+    (r"\breveals where\b", "inflation:reveals_where", 5),
+]
+
 CHATBOT_PATTERNS = [
     (r"\bgreat question\b", "chatbot:great_question", 15),
     (r"\bcertainly!", "chatbot:certainly", 15),
@@ -41,7 +73,27 @@ CHATBOT_PATTERNS = [
     (r"\blet(?:'s| us) dive in\b", "chatbot:lets_dive_in", 15),
 ]
 
-FACT_TOKEN_RE = re.compile(r"(?:\$\d[\d,]*(?:\.\d+)?%?|\b\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b\d[\d,]*(?:\.\d+)?\b)")
+PARTICIPIAL_TAIL_RE = re.compile(
+    r",\s+(?:showing|forcing|highlighting|causing|revealing|demonstrating|suggesting|arguing|improving|exposing|creating|leading|making|indicating|illustrating)\b",
+    re.IGNORECASE,
+)
+
+FORMULAIC_OPENERS = (
+    "however",
+    "therefore",
+    "moreover",
+    "furthermore",
+    "additionally",
+    "nevertheless",
+    "ultimately",
+    "overall",
+    "in conclusion",
+    "at the same time",
+)
+
+FACT_TOKEN_RE = re.compile(
+    r"(?:\$\d[\d,]*(?:\.\d+)?%?|\b\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b\d[\d,]*(?:\.\d+)?\b)"
+)
 
 
 def scrub_unicode(text: str) -> str:
@@ -51,12 +103,32 @@ def scrub_unicode(text: str) -> str:
     return text
 
 
+def extract_body(text: str) -> str:
+    if "=== BODY ===" in text and "=== WORKS CITED ===" in text:
+        return text.split("=== BODY ===", 1)[1].split("=== WORKS CITED ===", 1)[0].strip()
+    if "\nWorks Cited\n" in text:
+        text = text.split("\nWorks Cited\n", 1)[0]
+    elif "\nWorks Cited\r\n" in text:
+        text = text.split("\nWorks Cited\r\n", 1)[0]
+    lines = text.splitlines()
+    # Skip common header lines (e.g. TOK Essay / May 2027 / Title / Word count)
+    start = 0
+    for i, ln in enumerate(lines[:6]):
+        if re.match(r"^(TOK Essay|May 20\d{2}|Title \d+:|Word count:)", ln.strip(), re.IGNORECASE):
+            start = i + 1
+    return "\n".join(lines[start:]).strip()
+
+
 def score_text(text: str, source_text: str | None = None) -> dict:
+    body = extract_body(text)
+    words = re.findall(r"\b[\w'-]+\b", body)
+    word_count = len(words)
+
     score = 0
     flags: list[str] = []
 
     # 1. Em-dashes, en-dashes, double-hyphens
-    dash_matches = re.findall(r"—|–|--", text)
+    dash_matches = re.findall(r"—|–|--", body)
     if dash_matches:
         score += min(40, len(dash_matches) * 18)
         flags.append(f"dashes:{len(dash_matches)}")
@@ -69,29 +141,82 @@ def score_text(text: str, source_text: str | None = None) -> dict:
 
     # 3. AI staging & cliches
     for pat, label, pts in STAGING_PATTERNS:
-        hits = len(re.findall(pat, text, flags=re.IGNORECASE))
+        hits = len(re.findall(pat, body, flags=re.IGNORECASE))
         if hits:
             score += pts * hits
             flags.append(f"{label}x{hits}" if hits > 1 else label)
 
-    # 4. Chatbot wrappers
+    # 4. Academic-inflation / LLM-default words
+    for pat, label, pts in ACADEMIC_INFLATION_PATTERNS:
+        hits = len(re.findall(pat, body, flags=re.IGNORECASE))
+        if hits:
+            score += pts * hits
+            flags.append(f"{label}x{hits}" if hits > 1 else label)
+
+    # 5. Chatbot wrappers
     for pat, label, pts in CHATBOT_PATTERNS:
-        hits = len(re.findall(pat, text, flags=re.IGNORECASE))
+        hits = len(re.findall(pat, body, flags=re.IGNORECASE))
         if hits:
             score += pts * hits
             flags.append(f"{label}x{hits}" if hits > 1 else label)
 
-    # 5. Sentence-length uniformity (across 5+ sentences)
-    sentences = [s.strip() for s in re.split(r"[.!?]+", text) if len(s.strip().split()) >= 2]
-    if len(sentences) >= 5:
-        lengths = [len(s.split()) for s in sentences]
-        mean = sum(lengths) / len(lengths)
-        std = math.sqrt(sum((x - mean) ** 2 for x in lengths) / len(lengths))
-        if std < 2.2:
-            score += 12
-            flags.append(f"uniform_sentences:std={std:.2f}")
+    # 6. Participial-tail spam
+    part_tails = len(PARTICIPIAL_TAIL_RE.findall(body))
+    allowed_tails = max(1, word_count // 250)
+    if (word_count < 250 and part_tails >= 2) or (word_count >= 250 and part_tails > allowed_tails):
+        excess = part_tails - (1 if word_count < 250 else allowed_tails)
+        score += min(20, max(1, excess) * 5)
+        flags.append(f"participial_tails:{part_tails}")
 
-    # 6. Optional fact-preservation diff
+    # 7. Formulaic paragraph openers
+    paras = [p.strip() for p in re.split(r"\r?\n\s*\r?\n|\r?\n", body) if len(p.split()) >= 15]
+    bad_openers = []
+    for i, p in enumerate(paras, 1):
+        low = p.lower()
+        for op in FORMULAIC_OPENERS:
+            if re.match(rf"^{re.escape(op)}(?:,|\s)", low):
+                bad_openers.append(f"p{i}:{op}")
+                break
+    if bad_openers:
+        score += min(20, len(bad_openers) * 6)
+        flags.append(f"formulaic_openers:{','.join(bad_openers)}")
+
+    # 8. Strict burstiness & short-sentence ratio
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if len(s.split()) >= 2]
+    sent_lens = [len(s.split()) for s in sentences]
+    burstiness_stdev = 0.0
+    short_sentence_pct = 0.0
+    if len(sent_lens) >= 2:
+        mean_len = sum(sent_lens) / len(sent_lens)
+        burstiness_stdev = round(math.sqrt(sum((x - mean_len) ** 2 for x in sent_lens) / len(sent_lens)), 2)
+        short_count = sum(1 for x in sent_lens if x <= 9)
+        short_sentence_pct = round((short_count / len(sent_lens)) * 100.0, 1)
+
+    if len(sent_lens) >= 6:
+        if burstiness_stdev < 4.5:
+            score += 18
+            flags.append(f"low_burstiness:{burstiness_stdev}")
+        elif burstiness_stdev < 6.0:
+            score += 10
+            flags.append(f"flat_burstiness:{burstiness_stdev}")
+
+    if len(sent_lens) >= 10 and short_sentence_pct < 12.0:
+        score += 10
+        flags.append(f"few_short_sentences:{short_sentence_pct}%")
+
+    # 9. Paragraph symmetry check
+    para_cv = None
+    if len(paras) >= 4:
+        p_lens = [len(re.findall(r"\b[\w'-]+\b", p)) for p in paras]
+        p_mean = sum(p_lens) / len(p_lens)
+        if p_mean > 0:
+            p_std = math.sqrt(sum((x - p_mean) ** 2 for x in p_lens) / len(p_lens))
+            para_cv = round(p_std / p_mean, 3)
+            if para_cv < 0.14:
+                score += 10
+                flags.append(f"symmetric_paragraphs:cv={para_cv}")
+
+    # 10. Optional fact-preservation diff
     dropped_facts: list[str] = []
     if source_text:
         src_facts = sorted(set(FACT_TOKEN_RE.findall(source_text)))
@@ -108,6 +233,12 @@ def score_text(text: str, source_text: str | None = None) -> dict:
     return {
         "score": score,
         "verdict": verdict,
+        "word_count": word_count,
+        "sentences": len(sent_lens),
+        "burstiness_stdev": burstiness_stdev,
+        "short_sentence_pct": short_sentence_pct,
+        "participial_tails": part_tails,
+        "para_cv": para_cv,
         "flags": flags,
         "dropped_facts": dropped_facts,
     }
