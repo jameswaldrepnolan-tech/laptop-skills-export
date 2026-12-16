@@ -37,8 +37,9 @@ metadata:
 | Context / Deliverable | Gear | Pipeline Depth |
 | :--- | :--- | :--- |
 | Social posts, Reels scripts, casual DMs, banter, hooks, personal notes | **Gear 1: Casual / Social** | Voice load + `humanizer` scrub (add 3-expert audit for major scripts/launches) |
-| Emails to coaches, teachers, recommenders, admissions, leads, outreach | **Gear 2: Polite / Emails** | Dual-inbox check + Voice load + `humanizer` scrub (3-expert audit for high-stakes emails) |
-| College essays, supplements, merit portals, scholarships, formal writing | **Gear 3: Polished / Essays** | `expert-admissions-essay-craft` + Voice load + `humanizer` scrub + **Mandatory 3-Expert Audit** |
+| Emails to coaches, teachers, recommenders, admissions, leads, outreach | **Gear 2: Polite / Emails** | Dual-inbox check + Voice load + `humanizer` scrub + `score_human.py` (`<= 10`) |
+| Job Applications, Resumes & Outreach | **Gear 2: Polite / Emails** | `job-hunter-ats` + Voice load + `humanizer` scrub + `score_human.py` (`<= 10`) |
+| College essays, supplements, merit portals, scholarships, formal writing | **Gear 3: Polished / Essays** | `expert-admissions-essay-craft` + Voice load + `humanizer` (`score_human.py <= 10`) + **Mandatory 3-Expert Audit** |
 
 ## Critical Guardrails
 

@@ -1,4 +1,4 @@
----
+﻿---
 name: automation-bulletproof
 description: Automatically apply whenever building, editing, or reviewing bots, scrapers, emailers, or scheduled workflows — or invoke via /automation-bulletproof — to enforce dry-run tests, clean retries, zero silent failures, and instant error alerts.
 ---
