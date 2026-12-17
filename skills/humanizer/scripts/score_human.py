@@ -95,6 +95,49 @@ FACT_TOKEN_RE = re.compile(
     r"(?:\$\d[\d,]*(?:\.\d+)?%?|\b\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b\d[\d,]*(?:\.\d+)?\b)"
 )
 
+LLM_COLLOCATIONS = [
+    (r"\btaken together\b", "colloc:taken_together", 7),
+    (r"\bplayed out in practice\b|\bin practice\b", "colloc:in_practice", 5),
+    (r"\bfell short of\b", "colloc:fell_short_of", 6),
+    (r"\breinforces that point\b", "colloc:reinforces_that_point", 7),
+    (r"\ba clearer view of\b", "colloc:clearer_view_of", 6),
+    (r"\bon the ground\b", "colloc:on_the_ground", 6),
+    (r"\blived human\b", "colloc:lived_human", 6),
+    (r"\bstructural flaws?\b", "colloc:structural_flaws", 6),
+    (r"\bexposing a gap\b", "colloc:exposing_a_gap", 7),
+    (r"\bat launch\b", "colloc:at_launch", 5),
+    (r"\badds real weight\b|\breal weight\b", "colloc:real_weight", 5),
+    (r"\bon paper\b", "colloc:on_paper", 5),
+    (r"\bsimilar pattern\b", "colloc:similar_pattern", 6),
+    (r"\bbrief and narrow\b", "colloc:brief_and_narrow", 6),
+    (r"\breal boundaries\b", "colloc:real_boundaries", 6),
+    (r"\bbroader concern\b", "colloc:broader_concern", 6),
+    (r"\bstated goals?\b", "colloc:stated_goals", 5),
+    (r"\bwider public\b", "colloc:wider_public", 5),
+    (r"\binitial shift\b", "colloc:initial_shift", 5),
+    (r"\blasting stability\b|\blasting recovery\b", "colloc:lasting_x", 5),
+    (r"\bmeaningful long-term\b", "colloc:meaningful_long_term", 5),
+    (r"\bserves as a\b", "colloc:serves_as_a", 5),
+    (r"\bpaves the way\b", "colloc:paves_the_way", 7),
+    (r"\bsheds light on\b", "colloc:sheds_light_on", 7),
+    (r"\bit is worth noting\b", "colloc:worth_noting", 8),
+]
+
+WRAP_UP_BOW_PREFIXES = (
+    "taken together",
+    "ultimately",
+    "overall",
+    "across the",
+    "in practice",
+    "in short",
+    "as a result",
+    "together,",
+    "clearly,",
+    "therefore,",
+    "thus,",
+    "in conclusion,",
+)
+
 IB_CASUAL_PATTERNS = [
     (r"\bweird\b", "too_casual:weird", 8),
     (r"\bgear\b", "too_casual:gear", 8),
@@ -232,6 +275,52 @@ def score_text(text: str, source_text: str | None = None, mode: str = "default")
             if para_cv < 0.14:
                 score += 10
                 flags.append(f"symmetric_paragraphs:cv={para_cv}")
+
+    # 9b. Writing Shape Forensics (LLM collocations, balanced antithesis, wrap-up bows, repeat openers)
+    for pat, label, pts in LLM_COLLOCATIONS:
+        hits = len(re.findall(pat, body, flags=re.IGNORECASE))
+        if hits:
+            score += pts * hits
+            flags.append(f"{label}x{hits}" if hits > 1 else label)
+
+    nn_hits = len(re.findall(r"\bneither\b[^.]{1,70}\bnor\b", body, flags=re.IGNORECASE))
+    if nn_hits:
+        score += nn_hits * 6
+        flags.append(f"shape:neither_norx{nn_hits}" if nn_hits > 1 else "shape:neither_nor")
+
+    contrast_hits = len(re.findall(r"(?:,\s+(?:while|yet|whereas)\b|\bAlthough\b)", body))
+    max_contrasts = max(2, word_count // 220)
+    if contrast_hits > max_contrasts:
+        score += min(16, (contrast_hits - max_contrasts) * 5)
+        flags.append(f"shape:balanced_contrast_density:{contrast_hits}")
+
+    wrap_bows = 0
+    repeat_openers = 0
+    for p in paras:
+        p_sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", p) if len(s.split()) >= 2]
+        if len(p_sents) >= 3:
+            last_low = p_sents[-1].lower()
+            if any(last_low.startswith(pref) for pref in WRAP_UP_BOW_PREFIXES):
+                wrap_bows += 1
+        prev_first = ""
+        for s in p_sents:
+            m = re.match(r"^([A-Za-z']+)", s)
+            first = m.group(1).lower() if m else ""
+            if first and first == prev_first and first not in ("section",):
+                repeat_openers += 1
+            prev_first = first
+    if wrap_bows:
+        score += min(18, wrap_bows * 6)
+        flags.append(f"shape:wrap_up_bow:{wrap_bows}")
+    if repeat_openers > 1:
+        score += min(15, (repeat_openers - 1) * 5)
+        flags.append(f"shape:repeat_opener:{repeat_openers}")
+
+    # 9c. Personal voice rule: never start a sentence with "Because"
+    because_openers = sum(1 for s in sentences if re.match(r"^because\b", s, flags=re.IGNORECASE))
+    if because_openers:
+        score += because_openers * 6
+        flags.append(f"voice:starts_with_becausex{because_openers}" if because_openers > 1 else "voice:starts_with_because")
 
     # 10. Optional IB formal-register check
     if mode == "ib":

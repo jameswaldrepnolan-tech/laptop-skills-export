@@ -102,3 +102,9 @@
 - **Pattern:** Dropping AI vocabulary into casual slang (`weird result`, `better gear`, `people cared`) passes AI checks for the wrong reason and hurts IB markbands.
 - **Rule:** For all IB/Gear 3 essays, run `score_human.py --mode ib` to enforce **Formal-Plain IB** register (`unexpected result`, `better instruments`, `drew wide attention`, zero contractions, zero slang) alongside `score <= 10` and `burstiness_stdev >= 6.0`.
 - **Evidence:** `[PROVEN]` Explicit user requirement.
+
+### [2026-12-16] Never Start Sentences With "Because"
+- **Provenance:** Direct user correction (`"i sont like startunf setences with 'because', i usually would say 'as' opr somthing bc becauyse feels clunky"`).
+- **Pattern:** Opening a sentence with `"Because ..."` sounds clunky to James across all writing gears.
+- **Rule:** Never begin a sentence with `"Because"`. Use `"As"`, `"Since"`, or restructure the sentence instead. Enforced automatically by `score_human.py` (`voice:starts_with_because`).
+- **Evidence:** `[PROVEN]` Explicit user correction.

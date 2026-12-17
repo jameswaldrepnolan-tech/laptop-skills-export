@@ -30,6 +30,11 @@ AI detectors and teachers do not just look for buzzwords like `delve` or `tapest
    - Never open paragraphs with `However,`, `Therefore,`, `Moreover,`, `Furthermore,`, `Ultimately,`, `Overall,`, or `At the same time,`.
    - Vary sentence openers and break repeated verb stems (`shows` / `forces` / `exploring`) across adjacent paragraphs.
 
+6. **Break Macro & Micro Writing Shape (Pangram 4 / Turnitin Defense)**
+   - Break identical PEEL paragraph blueprints: open body paragraphs with concrete actors, dates, or statutes rather than thesis-echo topic sentences, and stop at least half of all paragraphs right after the evidence lands.
+   - Eliminate balanced binary clauses (`neither X nor Y`, `X, while Y`, `X, yet Y`, dramatic two-beat closers) and purge RLHF academic collocations (`taken together`, `played out in practice`, `fell short of`, `structural flaws`, `on the ground`).
+   - Full detector & shape reference: [expert-ai-detection-forensics](../../expert-ai-detection-forensics/SKILL.md).
+
 ## Formal-Plain IB Register (Gear 3 / IB Essays)
 
 Never cheat AI detection by dumbing prose down into casual slang (`weird`, `gear`, `stuff`, `pretty well`, `people cared`, contractions). Use `--mode ib` on `score_human.py` to enforce the **Formal-Plain IB Sweet Spot**:

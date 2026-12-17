@@ -45,3 +45,4 @@ Use this file to locate the exact module or installed subject package you need w
 | `short-form-reels` | Short-Form Reels Growth & Retention | Dramatized Rejection Hooks, Timed Rehooks (4s/9s), Native Creator Production, Zero-Pitch Caption/Pinned-Comment Funnel | 2026-12-07 | `~/.gemini/config/skills/expert-short-form-reels` |
 | `ib-psych-hl-culture-attachment` | IB Psychology HL Extension: Culture & Attachment | Culture Attachment Notes | 2026-12-02 | `~/.gemini/config/skills/expert-ib-psych-hl-culture-attachment` |
 | `ib-psych-hl-motivation` | IB Psychology HL Extension: Motivation — Three Needs Theory | Motivation Notes | 2026-12-06 | `~/.gemini/config/skills/expert-ib-psych-hl-motivation` |
+| `ai-detection-forensics` | AI Detection Forensics & Writing Shape Mastery | Pangram 4 / EditLens, Turnitin, GPTZero, Fast-DetectGPT, Binoculars, Macro/Micro Shape & Collocations | 2026-12-16 | `~/.gemini/config/skills/expert-ai-detection-forensics` |

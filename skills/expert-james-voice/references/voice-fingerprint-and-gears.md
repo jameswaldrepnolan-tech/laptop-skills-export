@@ -41,3 +41,4 @@
 - **Zero AI staging:** No `Not X, just Y`, no `It's not about X, it's about Y`, no dramatic one-line closers (`That is the real win.`), no forced rule-of-three lists.
 - **Zero AI buzzwords:** No `delve`, `tapestry`, `testament`, `foster`, `pivotal`, `sparked my passion`, `underscore`, `landscape`, `game-changer`.
 - **Zero forced metaphors or cheesy morals:** No `fix a fence with a hammer`, `redraw the map`, `brick wall`, or wrapping up every paragraph with a neat life lesson.
+- **Never start a sentence with `Because`:** Use `As`, `Since`, or restructure (`Because` at the start of a sentence feels clunky to James).
